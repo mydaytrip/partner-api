@@ -484,7 +484,7 @@ Only if the partner has webhooks turned on. The partner sends partners@daytrip.c
 - The receiver is one HTTPS endpoint for every event type. Reject a request whose `x-api-key` header is not the configured secret (compare in constant time). The secret is printable ASCII without spaces, at most 512 characters; keep it in configuration, per environment.
 - Answer any `2xx` within 5 seconds, before doing any work: store the event, answer, then process it. Daytrip ignores the response body and does not follow redirects.
 - Each event is sent once. A failed, slow or non-2xx delivery is not retried. Do not rely on webhooks alone: keep reading details, drivers and tracking as described above, and resynchronise from them after any outage of your endpoint.
-- Order is not guaranteed across event types. Compare `occurredAt` and never overwrite newer state with an older event. For `DriverLocation`, order by `data.timestamp`.
+- Order is not guaranteed, not even for the statuses of one trip. Build the trip's status timeline from `occurredAt`, never from arrival order. Compare `occurredAt` and never overwrite newer state with an older event. For `DriverLocation`, order by `data.timestamp`.
 - Processing must be idempotent. Store `eventId` and skip one you have already processed. One change can also send two events with the same content (a change of both driver and vehicle sends two `DriverAssigned`).
 - Unknown `eventType` and `status` values: answer `2xx` and ignore them.
 - `DriverAssigned` carries the whole driver and vehicle: replace what you have. A driver removed without a replacement, or one with no phone number on file, sends nothing; the drivers endpoint shows it.

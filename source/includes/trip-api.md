@@ -2282,7 +2282,10 @@ A driver removed from the trip without a replacement sends no event, and neither
 | Completed        | The trip ended.                                                                                                                                                                   |
 | NoShow           | The passenger did not show up and Daytrip cancelled the booking. `position` is where the driver waited, or the pickup point. No `BookingCancelled` is sent for this cancellation. |
 
-The first four statuses are sent only for trips the driver tracks. Not every trip is tracked: a trip without tracking sends no `TripStatusChanged` until a possible `NoShow`. A tracked trip sends them in this order, and `occurredAt` is the time the driver's app recorded each step:
+The first four statuses are sent only for trips the driver tracks. Not every trip is tracked: a trip without tracking sends no `TripStatusChanged` until a possible `NoShow`. `occurredAt` is the time the driver's app recorded each step.
+
+The order in which statuses arrive is not guaranteed. Build the timeline of the trip from `occurredAt`, not from the order of the requests, and never replace a status with one that has an earlier `occurredAt`.
+
 
 - `DriverArrived` can be missing. When the arrival at the pickup is not detected, or only after the passenger got on board, the trip goes from `DriverOnTheWay` straight to `PassengerOnBoard`.
 - When the driver's phone was offline, several statuses can arrive one right after another, each with its own `occurredAt`.
@@ -2346,7 +2349,7 @@ Sent when Daytrip cancels the booking, for example when customer support cancels
 ### Delivery rules
 
 - **Each event is sent once.** A request that fails, times out or gets a non-`2xx` answer is not repeated. If your endpoint was down, read the current state from [/details](#trip-details), [/drivers](#trip-drivers) and [/tracking](#trip-tracking).
-- **Order is not guaranteed.** The statuses of one trip are sent in trip order, but events of different types can overtake each other. Use `occurredAt` to decide which information is newer.
+- **Order is not guaranteed.** Events can arrive in a different order than they happened, the statuses of one trip included. Use `occurredAt` to decide which information is newer.
 - **The same information can arrive more than once.** For example, a change of both the driver and the vehicle sends two `DriverAssigned` events with the same driver. Make the handling of each event safe to repeat. An `eventId` is never reused for another event.
 - **Only the first vehicle is reported.** For a booking with several vehicles, webhooks describe the driver and the trip of the first vehicle. Read the other drivers and their positions from [/drivers](#trip-drivers) and [/tracking](#trip-tracking).
 - **Optional fields are left out**, never sent as `null`. See the tables above for which fields can be missing.
