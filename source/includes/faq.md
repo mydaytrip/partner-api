@@ -14,7 +14,7 @@ Yes, you can cancel a booking if it's departure is more than 24 hours in the fut
 
 ## Once a booking is created, can it be cancelled or changed by Daytrip?
 
-No, once a booking is created by calling our API, it is confirmed and guaranteed by Daytrip to be fulfilled. You do not need to subscribe to any booking status changes.
+Once a booking is created by calling our API, it is confirmed and guaranteed by Daytrip to be fulfilled. Daytrip customer support can still cancel it, for example at your request or when the passenger did not show up for the pickup. You can read the current status with the [/details](#trip-details) endpoint, or turn on [webhooks](#webhooks) to be told when Daytrip cancels a booking, when a driver is assigned and how the trip goes.
 
 ## Does the Daytrip API handle payments?
 

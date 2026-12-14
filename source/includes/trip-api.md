@@ -862,11 +862,11 @@ Same format as for the [Search endpoint](#search)
 
 ### Error status codes
 
-| Status code | Description                                                                                  |
-| ----------- | -------------------------------------------------------------------------------------------- |
-| 400         | Invalid request - missing mandatory property, property has a wrong type or not a valid json. |
-| 401         | API key missing or invalid.                                                                  |
-| 403         | Forbidden request - trying to customize a trip option owned by someone else, or the option cannot be customized. |
+| Status code | Description                                                                                                                                  |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| 400         | Invalid request - missing mandatory property, property has a wrong type or not a valid json.                                                 |
+| 401         | API key missing or invalid.                                                                                                                  |
+| 403         | Forbidden request - trying to customize a trip option owned by someone else, or the option cannot be customized.                             |
 | 404         | Trip option not found or expired. Stop not found: an id in `selectedStops` is not among the `possibleStops` of the option, or is sent twice. |
 
 ## Trip Book
@@ -1184,17 +1184,17 @@ curl -d '{
 
 ### Request body
 
-| Property           | Type                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| ------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| optionId           | string                                      | Id of the option you want to book. Taken from [/search](#trip-search) or [/customize](#trip-customize) endpoint response.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| departureTime      | integer                                     | Optional. Departure time as a UNIX epoch timestamp in seconds to use instead of the `departureTime` provided to the [/search](#trip-search). You can only move departure time less than 24 hours into the past or into the future compared to the original `departureTime`, otherwise the booking will be rejected (403 HTTP status code). Also if the new price after changing the departure time would be different, booking will also get rejected. Such price change should be extremely rare but your integration should be ready for it if you are sending different `departureTime`. Note that UNIX timestamps are UTC so you need to convert from local time to UTC when calculating it. |
-| departureTimeLocal | integer                                     | Optional. The same as `departureTime` but the local departure time is not converted to UTC. If `departureTime` is specified, this parameter cannot be sent, and vice versa.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| pickUpAddressNote  | string                                      | Pickup address or a note describing the pickup point. Optional, but should be provided if available at the booking time; otherwise, it should be provided via the [/update](#trip-update) endpoint. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                                                                         |
-| dropOffAddressNote | string                                      | Dropoff address or a note describing the dropoff point. Optional, but should be provided if available at the booking time; otherwise, it should be provided via the [/update](#trip-update) endpoint. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                                                                       |
-| customerNote       | string                                      | Optional note for the driver not related to pickup or dropoff. A note longer than 1024 characters is cut to that length. Send a flight number in `flightNumber`, not in the note.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| flightNumber       | string                                      | Optional flight number in case this is an airport pickup. A flight number sent for a trip that starts away from an airport and ends at one is passed to the driver as a note and is not returned in `flightNumber` by the [/details](#trip-details) endpoint.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| passengerDetails   | list of [PassengerDetail](#passengerdetail) | List of passengers that will go on this trip. The number of passengers must be below or equal to `maxPassengers` of the `vehicle` in the trip option, or to the sum of `maxPassengers` of its `vehicles`. For an option with several vehicles there must be at least one passenger of type "Lead" or "Adult" per vehicle. There must always be exactly one passenger of type "Lead" with contact details filled and adulthood confirmed via `over18: true` (or the deprecated `birthday`). For passenger of type "Child" you must specify a child seat of proper type offered in the trip option's [availableChildSeatTypes](#tripoption). For older children that do not need any child seat use `Adult` passenger type.                                                                                                                        |
-| externalId         | string                                      | Optional. You can send us the id of the booking in your system to help with communication when our support team needs to identify a booking and you are not able to provide our own `bookingReference`. Use a value that is unique for each booking: it can be used to retrieve the booking later.                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Property           | Type                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| optionId           | string                                      | Id of the option you want to book. Taken from [/search](#trip-search) or [/customize](#trip-customize) endpoint response.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| departureTime      | integer                                     | Optional. Departure time as a UNIX epoch timestamp in seconds to use instead of the `departureTime` provided to the [/search](#trip-search). You can only move departure time less than 24 hours into the past or into the future compared to the original `departureTime`, otherwise the booking will be rejected (403 HTTP status code). Also if the new price after changing the departure time would be different, booking will also get rejected. Such price change should be extremely rare but your integration should be ready for it if you are sending different `departureTime`. Note that UNIX timestamps are UTC so you need to convert from local time to UTC when calculating it.                          |
+| departureTimeLocal | integer                                     | Optional. The same as `departureTime` but the local departure time is not converted to UTC. If `departureTime` is specified, this parameter cannot be sent, and vice versa.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| pickUpAddressNote  | string                                      | Pickup address or a note describing the pickup point. Optional, but should be provided if available at the booking time; otherwise, it should be provided via the [/update](#trip-update) endpoint. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                                                                  |
+| dropOffAddressNote | string                                      | Dropoff address or a note describing the dropoff point. Optional, but should be provided if available at the booking time; otherwise, it should be provided via the [/update](#trip-update) endpoint. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                                                                |
+| customerNote       | string                                      | Optional note for the driver not related to pickup or dropoff. A note longer than 1024 characters is cut to that length. Send a flight number in `flightNumber`, not in the note.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| flightNumber       | string                                      | Optional flight number in case this is an airport pickup. A flight number sent for a trip that starts away from an airport and ends at one is passed to the driver as a note and is not returned in `flightNumber` by the [/details](#trip-details) endpoint.                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| passengerDetails   | list of [PassengerDetail](#passengerdetail) | List of passengers that will go on this trip. The number of passengers must be below or equal to `maxPassengers` of the `vehicle` in the trip option, or to the sum of `maxPassengers` of its `vehicles`. For an option with several vehicles there must be at least one passenger of type "Lead" or "Adult" per vehicle. There must always be exactly one passenger of type "Lead" with contact details filled and adulthood confirmed via `over18: true` (or the deprecated `birthday`). For passenger of type "Child" you must specify a child seat of proper type offered in the trip option's [availableChildSeatTypes](#tripoption). For older children that do not need any child seat use `Adult` passenger type. |
+| externalId         | string                                      | Optional. You can send us the id of the booking in your system to help with communication when our support team needs to identify a booking and you are not able to provide our own `bookingReference`. Use a value that is unique for each booking: it can be used to retrieve the booking later.                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ### Response body
 
@@ -1211,13 +1211,13 @@ curl -d '{
 
 ### Error status codes
 
-| Status code | Description                                                                                                                                                               |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status code | Description                                                                                                                                                                                                                                              |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 400         | Invalid request - missing mandatory property, property has wrong type, mismatch in passenger count, missing lead passenger, multiple lead passengers, lead passenger not confirmed as over 18, fewer adult passengers than vehicles or not a valid json. |
-| 401         | API key missing or invalid.                                                                                                                                               |
-| 403         | Forbidden request - trying to book a trip option owned by someone else. Departure too soon. Departure time change not allowed.                                            |
-| 404         | Trip option not found or expired.                                                                                                                                         |
-| 409         | Trip option has already been booked. Price changed, please make a new search.                                                                                             |
+| 401         | API key missing or invalid.                                                                                                                                                                                                                              |
+| 403         | Forbidden request - trying to book a trip option owned by someone else. Departure too soon. Departure time change not allowed.                                                                                                                           |
+| 404         | Trip option not found or expired.                                                                                                                                                                                                                        |
+| 409         | Trip option has already been booked. Price changed, please make a new search.                                                                                                                                                                            |
 
 ## Trip Cancel
 
@@ -1600,27 +1600,27 @@ Replace `bookingId`/`externalId` with the id of the booking you want to retrieve
 
 ### Response body
 
-| Property           | Type                                         | Description                                                                                                                                                           |
-| ------------------ | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| bookingId          | string                                       | Unique id of the booking.                                                                                                                                             |
-| bookingReference   | string                                       | Short booking reference that can be shared with the customer in order for him to be able to contact Daytrip customer support easily.                                  |
-| externalId         | string                                       | Optional. If you sent the `externalId` parameter to the [/book](#trip-book) endpoint it will be returned here.                                                        |
-| status             | string                                       | Booking status. "Confirmed" or "Cancelled".                                                                                                                           |
-| createdAt          | string                                       | UTC timestamp of when this booking was created.                                                                                                                       |
-| cancelledAt        | string                                       | UTC timestamp of when this booking was cancelled. Optional.                                                                                                           |
-| passengersCount    | integer                                      | The count of passengers this booking is for.                                                                                                                          |
-| currency           | string                                       | Currency used for all prices in this response.                                                                                                                        |
-| departureTimeUtc   | string                                       | Date and time of departure in UTC. This reflects possible changes made by customer support.                                                                           |
-| originTimezone     | string                                       | IANA timezone for the origin location. Can be used to convert `departureTimeUtc` to local time.                                                                       |
-| meetAndGreet       | boolean                                      | Specifies if meet and greet is provided for the pickup of this booking.                                                                                               |
-| meetingPosition    | object - [MeetingPosition](#meetingposition) | Information about the meeting position, important for unreachable places or when meet and greet is not provided. Optional.                                            |
-| dropOffPosition    | object - [DropOffPosition](#dropoffposition) | Information about the dropoff position, important for unreachable places. Optional.                                                                                   |
-| pickUpAddressNote  | string                                       | Pickup address or a note describing the pickup point. Optional, but should be provided it it was unknown at the booking time.   |
-| dropOffAddressNote | string                                       | Dropoff address or a note describing the dropoff point. Optional, but should be provided it it was unknown at the booking time. |
-| customerNote       | string                                       | Optional note for the driver not related to pickup or dropoff.                                                                                                        |
-| flightNumber       | string                                       | Optional flight number in case this is an airport pickup.                                                                                                             |
-| passengerDetails   | list of [PassengerDetail](#passengerdetail)  | List of passengers that will go on this trip.                                                                                                                         |
-| trip               | object - [TripOption](#tripoption)           | Information about the trip. This does not reflect changes made after the booking was created.                                                                         |
+| Property           | Type                                         | Description                                                                                                                          |
+| ------------------ | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| bookingId          | string                                       | Unique id of the booking.                                                                                                            |
+| bookingReference   | string                                       | Short booking reference that can be shared with the customer in order for him to be able to contact Daytrip customer support easily. |
+| externalId         | string                                       | Optional. If you sent the `externalId` parameter to the [/book](#trip-book) endpoint it will be returned here.                       |
+| status             | string                                       | Booking status. "Confirmed" or "Cancelled".                                                                                          |
+| createdAt          | string                                       | UTC timestamp of when this booking was created.                                                                                      |
+| cancelledAt        | string                                       | UTC timestamp of when this booking was cancelled. Optional.                                                                          |
+| passengersCount    | integer                                      | The count of passengers this booking is for.                                                                                         |
+| currency           | string                                       | Currency used for all prices in this response.                                                                                       |
+| departureTimeUtc   | string                                       | Date and time of departure in UTC. This reflects possible changes made by customer support.                                          |
+| originTimezone     | string                                       | IANA timezone for the origin location. Can be used to convert `departureTimeUtc` to local time.                                      |
+| meetAndGreet       | boolean                                      | Specifies if meet and greet is provided for the pickup of this booking.                                                              |
+| meetingPosition    | object - [MeetingPosition](#meetingposition) | Information about the meeting position, important for unreachable places or when meet and greet is not provided. Optional.           |
+| dropOffPosition    | object - [DropOffPosition](#dropoffposition) | Information about the dropoff position, important for unreachable places. Optional.                                                  |
+| pickUpAddressNote  | string                                       | Pickup address or a note describing the pickup point. Optional, but should be provided it it was unknown at the booking time.        |
+| dropOffAddressNote | string                                       | Dropoff address or a note describing the dropoff point. Optional, but should be provided it it was unknown at the booking time.      |
+| customerNote       | string                                       | Optional note for the driver not related to pickup or dropoff.                                                                       |
+| flightNumber       | string                                       | Optional flight number in case this is an airport pickup.                                                                            |
+| passengerDetails   | list of [PassengerDetail](#passengerdetail)  | List of passengers that will go on this trip.                                                                                        |
+| trip               | object - [TripOption](#tripoption)           | Information about the trip. This does not reflect changes made after the booking was created.                                        |
 
 ### Error status codes
 
@@ -1857,14 +1857,14 @@ All properties except `bookingId` are optional, but the request must contain at 
 
 Disclaimer: in the last 24 hours before the departure the [/update](#trip-update) endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <daytrip@daytrip.com> or call [+44 20 3318 1119](tel:+442033181119).
 
-| Property           | Type                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------ | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| bookingId          | string                                      | Id of the booking to update. Taken from [/book](#trip-book) endpoint response.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| pickUpAddressNote  | string                                      | Pickup address or a note describing the pickup point. Optional, but should be provided if it was not provided at the booking time. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                        |
-| dropOffAddressNote | string                                      | Dropoff address or a note describing the dropoff point. Optional, but should be provided if it was not provided at the booking time. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                      |
-| customerNote       | string                                      | Optional note for the driver not related to pickup or dropoff. A note longer than 1024 characters is cut to that length.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| flightNumber       | string                                      | Optional flight number in case this is an airport pickup. A flight number sent for a trip that starts away from an airport and ends at one is passed to the driver as a note and is not returned in `flightNumber`.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| passengerDetails   | list of [PassengerDetail](#passengerdetail) | Optional. List of passengers that will go on this trip. The number of passengers must be below or equal to `maxPassengers` of the `vehicle` in the trip option, or to the sum of `maxPassengers` of its `vehicles`. There must always be exactly one passenger of type "Lead" with contact details filled and adulthood confirmed via `over18: true` (or the deprecated `birthday`). For passenger of type "Child" you must specify a child seat of proper type offered in the trip option's [availableChildSeatTypes](#tripoption). For older children that do not need any child seat use `Adult` passenger type.                                                                                                            |
+| Property           | Type                                        | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ------------------ | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| bookingId          | string                                      | Id of the booking to update. Taken from [/book](#trip-book) endpoint response.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| pickUpAddressNote  | string                                      | Pickup address or a note describing the pickup point. Optional, but should be provided if it was not provided at the booking time. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                             |
+| dropOffAddressNote | string                                      | Dropoff address or a note describing the dropoff point. Optional, but should be provided if it was not provided at the booking time. It will be ignored if the selected trip option already has a predefined meeting position that cannot be changed (immutable), i.e. the meeting position outside of a restricted area.                                                                                                                                                                                                                                                                                           |
+| customerNote       | string                                      | Optional note for the driver not related to pickup or dropoff. A note longer than 1024 characters is cut to that length.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| flightNumber       | string                                      | Optional flight number in case this is an airport pickup. A flight number sent for a trip that starts away from an airport and ends at one is passed to the driver as a note and is not returned in `flightNumber`.                                                                                                                                                                                                                                                                                                                                                                                                 |
+| passengerDetails   | list of [PassengerDetail](#passengerdetail) | Optional. List of passengers that will go on this trip. The number of passengers must be below or equal to `maxPassengers` of the `vehicle` in the trip option, or to the sum of `maxPassengers` of its `vehicles`. There must always be exactly one passenger of type "Lead" with contact details filled and adulthood confirmed via `over18: true` (or the deprecated `birthday`). For passenger of type "Child" you must specify a child seat of proper type offered in the trip option's [availableChildSeatTypes](#tripoption). For older children that do not need any child seat use `Adult` passenger type. |
 
 ### Response body
 
@@ -1892,13 +1892,13 @@ Disclaimer: in the last 24 hours before the departure the [/update](#trip-update
 
 ### Error status codes
 
-| Status code | Description                                                                                                                                                               |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Status code | Description                                                                                                                                                                                                                           |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 400         | Invalid request - missing mandatory property, nothing to update, property has wrong type, mismatch in passenger count, missing lead passenger, multiple lead passengers, lead passenger not confirmed as over 18 or not a valid json. |
-| 401         | API key missing or invalid.                                                                                                                                               |
-| 403         | Forbidden request - trying to update details of a booking owned by someone else or trying to update a trip in the last 24 hours before departure.                         |
-| 404         | Booking not found.                                                                                                                                                        |
-| 409         | Trying to update a cancelled booking.                                                                                                                                     |
+| 401         | API key missing or invalid.                                                                                                                                                                                                           |
+| 403         | Forbidden request - trying to update details of a booking owned by someone else or trying to update a trip in the last 24 hours before departure.                                                                                     |
+| 404         | Booking not found.                                                                                                                                                                                                                    |
+| 409         | Trying to update a cancelled booking.                                                                                                                                                                                                 |
 
 ## Trip Tracking
 
@@ -2001,6 +2001,8 @@ Proposed frequency of calling this endpoint depending on the time before the dep
 - in the period 48-24 hours before the departure, it is recommended to check the assigned drivers every 4 hours;
 - in the last 24 hours before the departure, it is recommended to check the assigned drivers every hour.
 
+If you have [webhooks](#webhooks) turned on, the `DriverAssigned` event tells you when the driver or the vehicle changes, with the new driver and vehicle details.
+
 > To get drivers currently assigned to a trip
 
 ```bash
@@ -2030,6 +2032,8 @@ curl https://papi-staging.dynamic-environment.mydaytrip.net/partners/v3/trip/dri
             "profilePhoto": "link to image of driver's profile photo",
             "vehicle": {
                 "title": "Mercedes-Benz E-class",
+                "make": "Mercedes-Benz",
+                "model": "E-class",
                 "color": "Black",
                 "licensePlate": "XXXXXX"
             }
@@ -2058,6 +2062,8 @@ curl https://papi-staging.dynamic-environment.mydaytrip.net/partners/v3/trip/dri
             "profilePhoto": "link to driver's profile photo image",
             "vehicle": {
                 "title": "Mercedes-Benz E-class",
+                "make": "Mercedes-Benz",
+                "model": "E-class",
                 "color": "Black",
                 "licensePlate": "XXXXXX"
             }
@@ -2067,7 +2073,7 @@ curl https://papi-staging.dynamic-environment.mydaytrip.net/partners/v3/trip/dri
             "name": "Jack Smith",
             "phoneNumber": "+1 628 201 9501",
             "vehicle": {
-                "title": "BMW 5 Series"
+                "title": "Sedan"
             }
         }
     ]
@@ -2094,57 +2100,317 @@ Replace `bookingId` with the id of the booking you want to retrieve drivers and 
 | 403         | Forbidden request - trying to retrieve drivers for a booking owned by someone else. |
 | 404         | Booking not found.                                                                  |
 
+## Webhooks
+
+Webhooks give you real-time updates on your bookings.
+
+Webhooks are optional. The [/details](#trip-details), [/drivers](#trip-drivers) and [/tracking](#trip-tracking) endpoints remain the source of truth.
+
+### Turning webhooks on
+
+1. Build an endpoint as described in [Your endpoint](#your-endpoint).
+2. Send <partners@daytrip.com> the endpoint's URL and a secret key of your choice, for the sandbox first.
+3. Daytrip turns webhooks on for your sandbox API key. Test them as described in [Testing on the sandbox](#testing-webhooks-on-the-sandbox).
+4. Send the production URL and a different secret key. Daytrip turns webhooks on in production.
+
+The URL and the secret key are set per environment. To change either, or to turn webhooks off, write to <partners@daytrip.com>.
+
+### Your endpoint
+
+> Example request Daytrip sends to your endpoint:
+
+```bash
+curl -X POST https://partner.example.com/daytrip/webhooks \
+  -H "Content-Type: application/json" \
+  -H "x-api-key: your-webhook-secret" \
+  -d '{
+    "eventId": "0b8f3c52-6c1e-4f0a-9a7d-2f4b9e1c7d36",
+    "eventType": "TripStatusChanged",
+    "occurredAt": "2027-06-10T07:24:09Z",
+    "bookingId": "8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14",
+    "bookingReference": "S46UGM73",
+    "externalId": "your-booking-123",
+    "data": {
+        "status": "DriverArrived",
+        "driverId": "4381b73d-be1d-4d7d-bf7c-cdde5292c1b9",
+        "position": { "lat": 50.10079, "lon": 14.26004 }
+    }
+}'
+```
+
+- The URL must start with `https://`.
+- Every request is a `POST` with a JSON body and the `Content-Type: application/json` header.
+- Every request carries your secret key in the `x-api-key` header. Reject a request whose `x-api-key` is not your secret key. Compare the whole value.
+- The secret key can be up to 512 characters long and can contain only printable ASCII characters, without spaces. Use a long random value, and a different one in each environment.
+- Answer with any `2xx` status code within 5 seconds. Daytrip ignores the response body. Store the event and process it after you answer, so that a slow step on your side does not make the request time out.
+- Your endpoint must answer the request itself. Daytrip does not follow redirects.
+- All event types are sent to the same endpoint. We may add new event types and status values later. If you receive one you do not recognize, return a `2xx` status code and ignore it.
+
+### Webhook request body
+
+> Example of a booking with no `externalId`:
+
+```json
+{
+    "eventId": "7c2d1a90-3e55-4b8e-8f61-0d4a6b2c9e17",
+    "eventType": "BookingCancelled",
+    "occurredAt": "2027-06-09T16:02:51Z",
+    "bookingId": "8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14",
+    "bookingReference": "S46UGM73",
+    "data": {}
+}
+```
+
+Every request has the same outer fields. Only `data` differs: it carries event-specific information, and its fields depend on `eventType`.
+
+| Property         | Type   | Description                                                                                                                                        |
+| ---------------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| eventId          | string | Unique id of this event (UUID). If you receive the same `eventId` twice, process it once.                                                          |
+| eventType        | string | Type of the event: `DriverAssigned`, `TripStatusChanged`, `DriverLocation` or `BookingCancelled`. See [Webhook event types](#webhook-event-types). |
+| occurredAt       | string | UTC timestamp of when the event happened, such as `2027-06-10T07:24:09Z`. Not the time the request was sent.                                       |
+| bookingId        | string | Id of the booking, as returned by [/book](#trip-book).                                                                                             |
+| bookingReference | string | Reference of the booking, as returned by [/book](#trip-book).                                                                                      |
+| externalId       | string | Optional. The `externalId` you sent with [/book](#trip-book). Missing when you sent none.                                                          |
+| data             | object | Event-specific information. An empty object for `BookingCancelled`.                                                                                |
+
+All timestamps are ISO 8601 strings in UTC, to the second. An optional field that has no value is left out of the body. It is never `null`.
+
+### Webhook event types
+
+| eventType         | Sent when                                                                                                                           | data                                            |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| DriverAssigned    | A driver accepts the trip, another driver is assigned instead, or the driver's vehicle changes.                                     | [WebhookDriver](#webhookdriver)                 |
+| TripStatusChanged | A tracked trip moves to its next step, or the passenger did not show up.                                                            | [WebhookTripStatus](#webhooktripstatus)         |
+| DriverLocation    | The driver of a tracked trip reports a new position. At most one every 30 seconds per booking.                                      | [WebhookDriverLocation](#webhookdriverlocation) |
+| BookingCancelled  | Daytrip cancelled the booking, for example customer support at your request. Not sent when you cancel with [/cancel](#trip-cancel). | empty object                                    |
+
+#### DriverAssigned
+
+> Example of a driver assigned with a known car:
+
+```json
+{
+    "eventId": "3f9a6d21-8b0c-4e7f-a512-6c8d2e4b1f09",
+    "eventType": "DriverAssigned",
+    "occurredAt": "2027-06-07T12:41:30Z",
+    "bookingId": "8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14",
+    "bookingReference": "S46UGM73",
+    "externalId": "your-booking-123",
+    "data": {
+        "driverId": "4381b73d-be1d-4d7d-bf7c-cdde5292c1b9",
+        "name": "John D.",
+        "phoneNumber": "+16282019501",
+        "profilePhoto": "https://example.com/driver-profile-photo.jpg",
+        "vehicle": {
+            "title": "Mercedes-Benz E-class",
+            "make": "Mercedes-Benz",
+            "model": "E-class",
+            "color": "Black",
+            "licensePlate": "1AB 2345"
+        }
+    }
+}
+```
+
+> Example of a driver assigned before the exact car is known:
+
+```json
+{
+    "eventId": "e41b7c08-2d93-4a6f-b8e5-91c0f3a7d254",
+    "eventType": "DriverAssigned",
+    "occurredAt": "2027-06-07T12:41:30Z",
+    "bookingId": "8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14",
+    "bookingReference": "S46UGM73",
+    "data": {
+        "driverId": "4381b73d-be1d-4d7d-bf7c-cdde5292c1b9",
+        "name": "John D.",
+        "phoneNumber": "+16282019501",
+        "vehicle": {
+            "title": "Sedan"
+        }
+    }
+}
+```
+
+Sent when a driver accepts the trip, when another driver is assigned instead, and when the driver's vehicle changes. Each request carries the full driver and vehicle information. A change of both the driver and the vehicle at once can send two `DriverAssigned` events. Use `occurredAt` to keep the latest.
+
+A driver removed from the trip without a replacement sends no event, and neither does a driver with no phone number on file. The [/drivers](#trip-drivers) endpoint always shows who is assigned now.
+
+#### TripStatusChanged
+
+> Example of the driver on the way to the pickup:
+
+```json
+{
+    "eventId": "9a1e5f37-c4b2-4d80-8e6a-3b7f0d2c5e81",
+    "eventType": "TripStatusChanged",
+    "occurredAt": "2027-06-10T06:58:02Z",
+    "bookingId": "8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14",
+    "bookingReference": "S46UGM73",
+    "externalId": "your-booking-123",
+    "data": {
+        "status": "DriverOnTheWay",
+        "driverId": "4381b73d-be1d-4d7d-bf7c-cdde5292c1b9",
+        "position": { "lat": 50.08804, "lon": 14.42076 }
+    }
+}
+```
+
+> Example of a passenger who did not show up:
+
+```json
+{
+    "eventId": "c6d8e2a4-71f3-4b95-a0c7-5e9b1d3f8a62",
+    "eventType": "TripStatusChanged",
+    "occurredAt": "2027-06-10T08:31:47Z",
+    "bookingId": "8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14",
+    "bookingReference": "S46UGM73",
+    "externalId": "your-booking-123",
+    "data": {
+        "status": "NoShow",
+        "driverId": "4381b73d-be1d-4d7d-bf7c-cdde5292c1b9",
+        "position": { "lat": 50.10079, "lon": 14.26004 }
+    }
+}
+```
+
+| status           | Meaning                                                                                                                                                                           |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DriverOnTheWay   | The driver started tracking the trip and is on the way to the pickup.                                                                                                             |
+| DriverArrived    | The driver arrived at the pickup.                                                                                                                                                 |
+| PassengerOnBoard | The passenger is in the car and the trip has started.                                                                                                                             |
+| Completed        | The trip ended.                                                                                                                                                                   |
+| NoShow           | The passenger did not show up and Daytrip cancelled the booking. `position` is where the driver waited, or the pickup point. No `BookingCancelled` is sent for this cancellation. |
+
+The first four statuses are sent only for trips the driver tracks. Not every trip is tracked: a trip without tracking sends no `TripStatusChanged` until a possible `NoShow`. A tracked trip sends them in this order, and `occurredAt` is the time the driver's app recorded each step:
+
+- `DriverArrived` can be missing. When the arrival at the pickup is not detected, or only after the passenger got on board, the trip goes from `DriverOnTheWay` straight to `PassengerOnBoard`.
+- When the driver's phone was offline, several statuses can arrive one right after another, each with its own `occurredAt`.
+- When the driver stops tracking and starts it again, `DriverOnTheWay` is sent again.
+- For `NoShow`, `occurredAt` is the time of the cancellation. After `NoShow` the booking has status `Cancelled` in [/details](#trip-details). The booking can show `Cancelled` there a moment before the `NoShow` reaches you.
+
+#### DriverLocation
+
+> Example of a driver position:
+
+```json
+{
+    "eventId": "5b0f2e86-9d4c-4a13-b7e1-8c6a2f0d4e95",
+    "eventType": "DriverLocation",
+    "occurredAt": "2027-06-10T07:12:30Z",
+    "bookingId": "8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14",
+    "bookingReference": "S46UGM73",
+    "externalId": "your-booking-123",
+    "data": {
+        "driverId": "4381b73d-be1d-4d7d-bf7c-cdde5292c1b9",
+        "timestamp": "2027-06-10T07:12:30Z",
+        "position": { "lat": 50.09452, "lon": 14.33718 }
+    }
+}
+```
+
+Sent while the driver tracks the trip, with the same positions the [/tracking](#trip-tracking) endpoint returns. You get at most one position every 30 seconds per booking. While the driver stands still, or the phone has no connection, no positions are sent. A position can arrive just before `DriverOnTheWay` or just after `Completed`: order positions by `timestamp`, not by arrival.
+
+#### BookingCancelled
+
+Sent when Daytrip cancels the booking, for example when customer support cancels it at your request. `data` is an empty object and `occurredAt` is the time of the cancellation. A cancellation you make with [/cancel](#trip-cancel) sends no webhook, and a cancellation because the passenger did not show up is sent as `TripStatusChanged` with status `NoShow` instead.
+
+### Webhook data types
+
+#### WebhookDriver
+
+| Property     | Type                                       | Description                                                                                                                     |
+| ------------ | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| driverId     | string                                     | Unique id of the driver. The same id as in [/drivers](#trip-drivers) and [/tracking](#trip-tracking).                           |
+| name         | string                                     | Name of the driver, as [/drivers](#trip-drivers) returns it.                                                                    |
+| phoneNumber  | string                                     | Phone number of the driver in the international format without spaces, such as `+16282019501`.                                  |
+| profilePhoto | string                                     | Optional. Link to the driver's profile photo if available.                                                                      |
+| vehicle      | object - [DriversVehicle](#driversvehicle) | The driver's vehicle. When the exact car is not known yet, only `title` is present and holds the vehicle type, such as `Sedan`. |
+
+#### WebhookTripStatus
+
+| Property | Type                           | Description                                                                                                                                                                                                        |
+| -------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| status   | string                         | `DriverOnTheWay`, `DriverArrived`, `PassengerOnBoard`, `Completed` or `NoShow`.                                                                                                                                    |
+| driverId | string                         | Id of the driver of the trip.                                                                                                                                                                                      |
+| position | object - [Position](#position) | Optional. Where the driver was when the status changed; for `NoShow`, where the driver waited or the pickup point. Missing when no reliable position is known, for example when a trip is completed automatically. |
+
+#### WebhookDriverLocation
+
+| Property  | Type                           | Description                                                                               |
+| --------- | ------------------------------ | ----------------------------------------------------------------------------------------- |
+| driverId  | string                         | Id of the driver.                                                                         |
+| timestamp | string                         | UTC timestamp of when the driver's phone recorded the position. The same as `occurredAt`. |
+| position  | object - [Position](#position) | Position of the driver.                                                                   |
+
+### Delivery rules
+
+- **Each event is sent once.** A request that fails, times out or gets a non-`2xx` answer is not repeated. If your endpoint was down, read the current state from [/details](#trip-details), [/drivers](#trip-drivers) and [/tracking](#trip-tracking).
+- **Order is not guaranteed.** The statuses of one trip are sent in trip order, but events of different types can overtake each other. Use `occurredAt` to decide which information is newer.
+- **The same information can arrive more than once.** For example, a change of both the driver and the vehicle sends two `DriverAssigned` events with the same driver. Make the handling of each event safe to repeat. An `eventId` is never reused for another event.
+- **Only the first vehicle is reported.** For a booking with several vehicles, webhooks describe the driver and the trip of the first vehicle. Read the other drivers and their positions from [/drivers](#trip-drivers) and [/tracking](#trip-tracking).
+- **Optional fields are left out**, never sent as `null`. See the tables above for which fields can be missing.
+- **New event types and status values can be added.** Ignore the ones you do not know, and answer them with a `2xx` status code too.
+
+### Testing webhooks on the sandbox
+
+1. Send <partners@daytrip.com> your sandbox endpoint URL and secret key.
+2. Check that your endpoint rejects a request without the right `x-api-key` and answers a valid one with a `2xx` status code within 5 seconds.
+3. Make a booking on the sandbox and send its `bookingReference` to <partners@daytrip.com>. Daytrip runs events for it with you: a driver assigned and changed, the statuses of a tracked trip with driver positions, a no-show and a cancellation.
+4. Check that each event updates your booking, and that [/drivers](#trip-drivers) and [/tracking](#trip-tracking) show the same driver, matched by `driverId`.
+5. When the sandbox run works, send your production URL and secret key, and Daytrip turns webhooks on in production.
+
 ## Trip API Data Types
 
 Below is a documentation of all object entities returned by the Daytrip API endpoints.
 
 ### TripOption
 
-| Property                | Type                                                     | Description                                                                                                                   |
-| ----------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| id                      | string                                                   | Unique id of the trip option. Used to customize or book this option.                                                          |
-| type                    | string                                                   | Type of this option. Always "Private".                                         |
-| englishSpeakingDriver   | boolean                                                  | Specifies if this option includes an English speaking driver.                                                                 |
-| distanceKm              | number                                                   | Length of the trip.                                                                                                           |
-| travelTimeMinutes       | number                                                   | Expected duration of the trip in minutes.                                                                                     |
-| pickUp                  | object - [Location](#location)                           | Details about the pickup point.                                                                                               |
-| dropOff                 | object - [Location](#location)                           | Details about the dropoff point.                                                                                              |
-| pricing                 | object - [Pricing](#pricing)                             | Details about the pricing.                                                                                                    |
-| vehicle                 | object - [Vehicle](#vehicle)                             | Details about the vehicle. Defined only if `includeMultipleVehicles` set to `false` or not defined.                           |
-| vehicles                | list of [Vehicle](#vehicle)                              | Details about vehicles. Defined only if `includeMultipleVehicles` set to `true`.                                              |
-| luggage                 | object - [Luggage](#luggage)                             | Details about the luggage.                                                                                                    |
-| availableChildSeatTypes | list of [ChildSeatType](#childseattype)                  | List of available child seat types for this trip.                                                                             |
-| possibleStops           | list of [Stop](#stop)                                    | Stops that can be added to this trip option.                                                                                  |
-| includedStops           | list of [Stop](#stop)                                    | Stops that are already included in this option.                                                                               |
-| expiresAt               | string                                                   | UTC timestamp of when this offer expires. After this time it is no longer possible to book it, you need to make a new search. |
+| Property                | Type                                    | Description                                                                                                                   |
+| ----------------------- | --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| id                      | string                                  | Unique id of the trip option. Used to customize or book this option.                                                          |
+| type                    | string                                  | Type of this option. Always "Private".                                                                                        |
+| englishSpeakingDriver   | boolean                                 | Specifies if this option includes an English speaking driver.                                                                 |
+| distanceKm              | number                                  | Length of the trip.                                                                                                           |
+| travelTimeMinutes       | number                                  | Expected duration of the trip in minutes.                                                                                     |
+| pickUp                  | object - [Location](#location)          | Details about the pickup point.                                                                                               |
+| dropOff                 | object - [Location](#location)          | Details about the dropoff point.                                                                                              |
+| pricing                 | object - [Pricing](#pricing)            | Details about the pricing.                                                                                                    |
+| vehicle                 | object - [Vehicle](#vehicle)            | Details about the vehicle. Defined only if `includeMultipleVehicles` set to `false` or not defined.                           |
+| vehicles                | list of [Vehicle](#vehicle)             | Details about vehicles. Defined only if `includeMultipleVehicles` set to `true`.                                              |
+| luggage                 | object - [Luggage](#luggage)            | Details about the luggage.                                                                                                    |
+| availableChildSeatTypes | list of [ChildSeatType](#childseattype) | List of available child seat types for this trip.                                                                             |
+| possibleStops           | list of [Stop](#stop)                   | Stops that can be added to this trip option.                                                                                  |
+| includedStops           | list of [Stop](#stop)                   | Stops that are already included in this option.                                                                               |
+| expiresAt               | string                                  | UTC timestamp of when this offer expires. After this time it is no longer possible to book it, you need to make a new search. |
 
 ### Location
 
-| Property         | Type                                   | Description                                                                                                                                                    |
-| ---------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| lat              | number                                 | Latitude in degrees.                                                                                                                                           |
-| lon              | number                                 | Longitude in degrees.                                                                                                                                          |
-| time             | string                                 | UTC timestamp of the departure time. Optional, for pickup only.                        |
-| timezone         | string                                 | IANA timezone matching the location. Present if `time` is present. Can be used to convert the UTC timestamp from `time` to local time. |
-| description      | string                                 | Description of the pickup or dropoff. Optional.                                                                                                                |
-| address          | string                                 | Address of the pickup or dropoff. Optional.                                                                                                                    |
-| image            | string                                 | Link to an image of the position. Optional.                                                                                                                    |
-| meetAndGreet     | boolean                                | Specifies if meet and greet is provided for this pickup. Optional, for pickup only.                                                                            |
-| state            | string                                 | Represents a state of the location: `original` - customer provided; or `adjusted` - differs from the pickup or dropoff requested by the customer.              |
-| adjustmentReason | string                                 | Reason for the adjustment of the pickup or dropoff. Optional. Possible values: `restricted_area`, `airport_pickup`.                                            |
-| immutable        | boolean                                | Specifies if the pickup or dropoff position can be changed. If `true` then the position is predefined and cannot be changed.                                   |
+| Property         | Type    | Description                                                                                                                                       |
+| ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| lat              | number  | Latitude in degrees.                                                                                                                              |
+| lon              | number  | Longitude in degrees.                                                                                                                             |
+| time             | string  | UTC timestamp of the departure time. Optional, for pickup only.                                                                                   |
+| timezone         | string  | IANA timezone matching the location. Present if `time` is present. Can be used to convert the UTC timestamp from `time` to local time.            |
+| description      | string  | Description of the pickup or dropoff. Optional.                                                                                                   |
+| address          | string  | Address of the pickup or dropoff. Optional.                                                                                                       |
+| image            | string  | Link to an image of the position. Optional.                                                                                                       |
+| meetAndGreet     | boolean | Specifies if meet and greet is provided for this pickup. Optional, for pickup only.                                                               |
+| state            | string  | Represents a state of the location: `original` - customer provided; or `adjusted` - differs from the pickup or dropoff requested by the customer. |
+| adjustmentReason | string  | Reason for the adjustment of the pickup or dropoff. Optional. Possible values: `restricted_area`, `airport_pickup`.                               |
+| immutable        | boolean | Specifies if the pickup or dropoff position can be changed. If `true` then the position is predefined and cannot be changed.                      |
 
 ### Pricing
 
-| Property          | Type   | Description                                                    |
-| ----------------- | ------ | -------------------------------------------------------------- |
-| totalPrice        | number | Total price of this option based on requested passenger count. |
+| Property   | Type   | Description                                                    |
+| ---------- | ------ | -------------------------------------------------------------- |
+| totalPrice | number | Total price of this option based on requested passenger count. |
 
 ### Vehicle
 
 | Property         | Type    | Description                                                                                                           |
 | ---------------- | ------- | --------------------------------------------------------------------------------------------------------------------- |
-| type             | string  | Type of vehicle. "Sedan", "MPV", "Van", "PremiumVan" or "Luxury".                         |
+| type             | string  | Type of vehicle. "Sedan", "MPV", "Van", "PremiumVan" or "Luxury".                                                     |
 | maxPassengers    | integer | Maximum number of passengers that can take a trip in this vehicle.                                                    |
 | description      | string  | Complete description of the vehicle type.                                                                             |
 | modelDescription | string  | Models that the vehicle is similar to.                                                                                |
@@ -2152,10 +2418,10 @@ Below is a documentation of all object entities returned by the Daytrip API endp
 
 ### Luggage
 
-| Property              | Type    | Description                                                                                                    |
-| --------------------- | ------- | -------------------------------------------------------------------------------------------------------------- |
-| maxTotalCarryons      | integer | Maximum amount of carry-on luggage that passengers can bring on this trip.                                     |
-| maxTotalSuitcases     | integer | Maximum amount of suitcases that passengers can bring on this trip.                                            |
+| Property          | Type    | Description                                                                |
+| ----------------- | ------- | -------------------------------------------------------------------------- |
+| maxTotalCarryons  | integer | Maximum amount of carry-on luggage that passengers can bring on this trip. |
+| maxTotalSuitcases | integer | Maximum amount of suitcases that passengers can bring on this trip.        |
 
 ### ChildSeatType
 
@@ -2194,38 +2460,38 @@ Below is a documentation of all object entities returned by the Daytrip API endp
 
 ### PassengerDetail
 
-| Property      | Type    | Description                                                                                                                                                                           |
-| ------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type          | string  | Type of the passenger. "Lead", "Adult" or "Child"                                                                                                                                     |
-| firstName     | string  | First name of the passenger - required the for lead passenger.                                                                                                                        |
-| lastName      | string  | Last name of the passenger - required for the lead passenger.                                                                                                                         |
-| phone         | string  | Phone number of the passenger - required for the lead passenger. Include country prefix in the `+<country_code>` format. It must start with `+` and be 8 to 20 characters long.       |
-| email         | string  | Email of the passenger - required for the lead passenger.                                                                                                                             |
-| over18        | boolean | Confirmation that the lead passenger is 18 years old or older - required for the lead passenger unless the deprecated `birthday` is sent. Must be `true`; a booking with `over18: false` is rejected (400 HTTP status code). In responses it is always `true` for the lead passenger, as adulthood is validated at booking time.                                                                                                                  |
+| Property      | Type    | Description                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type          | string  | Type of the passenger. "Lead", "Adult" or "Child"                                                                                                                                                                                                                                                                                                                                         |
+| firstName     | string  | First name of the passenger - required the for lead passenger.                                                                                                                                                                                                                                                                                                                            |
+| lastName      | string  | Last name of the passenger - required for the lead passenger.                                                                                                                                                                                                                                                                                                                             |
+| phone         | string  | Phone number of the passenger - required for the lead passenger. Include country prefix in the `+<country_code>` format. It must start with `+` and be 8 to 20 characters long.                                                                                                                                                                                                           |
+| email         | string  | Email of the passenger - required for the lead passenger.                                                                                                                                                                                                                                                                                                                                 |
+| over18        | boolean | Confirmation that the lead passenger is 18 years old or older - required for the lead passenger unless the deprecated `birthday` is sent. Must be `true`; a booking with `over18: false` is rejected (400 HTTP status code). In responses it is always `true` for the lead passenger, as adulthood is validated at booking time.                                                          |
 | birthday      | integer | **Deprecated.** Use `over18` instead. Birthday of the lead passenger as a UNIX epoch timestamp in seconds. Still accepted and still required when `over18` is not sent, so existing integrations keep working. In responses this property is always returned for the lead passenger; for bookings made with `over18` it holds a placeholder date (1990-01-01) instead of a real birthday. |
-| childSeatType | string  | Requested child seat type for a passenger of type "Child". Must match one of offered child seat types from [availableChildSeatTypes](#tripoption) of the trip option you are booking. |
+| childSeatType | string  | Requested child seat type for a passenger of type "Child". Must match one of offered child seat types from [availableChildSeatTypes](#tripoption) of the trip option you are booking.                                                                                                                                                                                                     |
 
 ### MeetingPosition
 
-| Property     | Type   | Description                                 |
-| ------------ | ------ | ------------------------------------------- |
-| lat          | number | Latitude in degrees. Optional.              |
-| lon          | number | Longitude in degrees. Optional.             |
-| description  | string | Description of the position. Optional.      |
+| Property     | Type   | Description                                                                                                                       |
+| ------------ | ------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| lat          | number | Latitude in degrees. Optional.                                                                                                    |
+| lon          | number | Longitude in degrees. Optional.                                                                                                   |
+| description  | string | Description of the position. Optional.                                                                                            |
 | instructions | string | Meeting instructions for the customer. When there is no predefined meeting position, this can be the only property of the object. |
-| address      | string | Address of the position. Optional.          |
-| image        | string | Link to an image of the position. Optional. |
+| address      | string | Address of the position. Optional.                                                                                                |
+| image        | string | Link to an image of the position. Optional.                                                                                       |
 
 ### DropOffPosition
 
-| Property    | Type   | Description                                 |
-| ----------- | ------ | ------------------------------------------- |
-| lat         | number | Latitude in degrees.                        |
-| lon         | number | Longitude in degrees.                       |
-| description | string | Description of the position.                |
+| Property     | Type   | Description                                                    |
+| ------------ | ------ | -------------------------------------------------------------- |
+| lat          | number | Latitude in degrees.                                           |
+| lon          | number | Longitude in degrees.                                          |
+| description  | string | Description of the position.                                   |
 | instructions | string | Dropoff instructions for the customer. Can be an empty string. |
-| address     | string | Address of the position. Optional.          |
-| image       | string | Link to an image of the position. Optional. |
+| address      | string | Address of the position. Optional.                             |
+| image        | string | Link to an image of the position. Optional.                    |
 
 ### DriverPosition
 
@@ -2254,8 +2520,10 @@ Below is a documentation of all object entities returned by the Daytrip API endp
 
 ### DriversVehicle
 
-| Property     | Type   | Description                                      |
-| ------------ | ------ | ------------------------------------------------ |
-| title        | string | Make and model of the vehicle.                   |
-| color        | string | Optional. Color of the vehicle if known.         |
-| licensePlate | string | Optional. Licence plate of the vehicle if known. |
+| Property     | Type   | Description                                                                                                                         |
+| ------------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| title        | string | Make and model of the vehicle, such as `Mercedes-Benz E-class`. When the exact car is not known, the vehicle type, such as `Sedan`. |
+| make         | string | Optional. Make of the vehicle, such as `Mercedes-Benz`. Present when the exact car is known.                                        |
+| model        | string | Optional. Model of the vehicle, such as `E-class`. Present when the exact car is known.                                             |
+| color        | string | Optional. Color of the vehicle if known.                                                                                            |
+| licensePlate | string | Optional. Licence plate of the vehicle if known.                                                                                    |
