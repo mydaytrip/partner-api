@@ -66,9 +66,9 @@
             <p>If you build your integration with an AI coding agent, see <a href="#ai-coding-agents">AI Coding Agents</a>.</p>
             <h2 id="contacts">Contacts</h2>
             <h3 id="onboarding">Onboarding</h3>
-            <p>If you want to integrate with our API, contact us at <a href="mailto:&#112;&#97;&#114;&#x74;&#x6e;&#101;&#x72;&#115;&#x40;&#100;&#x61;&#x79;&#x74;&#114;&#105;&#112;&#46;&#x63;&#111;&#109;">&#112;&#97;&#114;&#x74;&#x6e;&#101;&#x72;&#115;&#x40;&#100;&#x61;&#x79;&#x74;&#114;&#105;&#112;&#46;&#x63;&#111;&#109;</a> to get a partner account and an API key.</p>
+            <p>If you want to integrate with our API, contact us at <a href="mailto:&#112;&#x61;&#114;&#116;&#110;&#x65;&#114;&#x73;&#x40;&#x64;&#97;&#x79;&#116;&#114;&#x69;&#x70;&#46;&#99;&#111;&#x6d;">&#112;&#x61;&#114;&#116;&#110;&#x65;&#114;&#x73;&#x40;&#x64;&#97;&#x79;&#116;&#114;&#x69;&#x70;&#46;&#99;&#111;&#x6d;</a> to get a partner account and an API key.</p>
             <h3 id="customer-support-emergency">Customer support emergency</h3>
-            <p>To solve problems with bookings created via the API you can contact <a href="mailto:&#x64;&#97;&#x79;&#x74;&#x72;&#105;&#112;&#64;&#100;&#97;&#x79;&#116;&#114;&#105;&#112;&#x2e;&#x63;&#111;&#109;">&#x64;&#97;&#x79;&#x74;&#x72;&#105;&#112;&#64;&#100;&#97;&#x79;&#116;&#114;&#105;&#112;&#x2e;&#x63;&#111;&#109;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a> or <a href="tel:+16282019501">+1 628 201 9501</a>.</p>
+            <p>To solve problems with bookings created via the API you can contact <a href="mailto:&#x64;&#97;&#x79;&#116;&#x72;&#105;&#112;&#x40;&#100;&#97;&#121;&#x74;&#114;&#x69;&#112;&#46;&#99;&#111;&#x6d;">&#x64;&#97;&#x79;&#116;&#x72;&#105;&#112;&#x40;&#100;&#97;&#121;&#x74;&#114;&#x69;&#112;&#46;&#99;&#111;&#x6d;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a> or <a href="tel:+16282019501">+1 628 201 9501</a>.</p>
             <h1 id="ai-coding-agents">AI Coding Agents</h1>
             <p>If you build your integration with an AI coding agent such as Claude Code, give the agent the guide below instead of this reference. The guide is written for agents: it is one Markdown file, it needs no other page, and it states the rules that integrations most often get wrong.</p>
             <h2 id="trip-api-integration-guide">Trip API integration guide</h2>
@@ -243,7 +243,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <li><code>optional</code> - call <a href="#trip-details">/details</a> endpoint to get trip and booking details</li>
                <li>call <a href="#trip-update">/update</a> endpoint to update the booking details</li>
             </ol>
-            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#100;&#x61;&#x79;&#116;&#x72;&#x69;&#112;&#64;&#100;&#x61;&#121;&#x74;&#x72;&#105;&#112;&#46;&#x63;&#111;&#109;">&#100;&#x61;&#x79;&#116;&#x72;&#x69;&#112;&#64;&#100;&#x61;&#121;&#x74;&#x72;&#105;&#112;&#46;&#x63;&#111;&#109;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
+            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#100;&#x61;&#121;&#x74;&#114;&#105;&#112;&#64;&#100;&#x61;&#121;&#116;&#114;&#x69;&#112;&#46;&#99;&#x6f;&#x6d;">&#100;&#x61;&#121;&#x74;&#114;&#105;&#112;&#64;&#100;&#x61;&#121;&#116;&#114;&#x69;&#112;&#46;&#99;&#x6f;&#x6d;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
             <h2 id="trip-search">Trip Search</h2>
             <p>This endpoint returns all available trip options based on the specified origin, destination, departure time, and passenger count. The origin and destination can be provided either as geographic coordinates or as IATA airport codes. Geographic coordinates should be specified as latitude and longitude in decimal degrees format, for example: <code>39.753657</code>, <code>-117.610215</code>. The departure time must be supplied as a UNIX epoch timestamp in seconds (e.g., 1679463169).</p>
             <p>The examples use the departure time <code>1826353800</code> (2027-11-16T08:30:00Z). When you try them, use a departure time in the future: a search for a departure in the past or too close to now returns an empty list of options.</p>
@@ -2302,7 +2302,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <p><code>POST /partners/v3/trip/update</code></p>
             <h3 id="request-body-3">Request body</h3>
             <p>All properties except <code>bookingId</code> are optional, but the request must contain at least one of them with a non-empty value, otherwise it is rejected with the 400 HTTP status code. When a property is not included in the request it won&#39;t be updated and it will keep it&#39;s previous value. If you want to remove a property value like <code>customerNote</code> then send an empty string <code>&quot;&quot;</code> as the value, together with at least one other property that has a value (for example the unchanged <code>passengerDetails</code>). <code>flightNumber</code> can be changed but not removed. If you want to make changes to any passenger you need to provide full <code>passengerDetails</code> array - it&#39;s not possible to send only details of the passenger you want to update.</p>
-            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#100;&#97;&#121;&#x74;&#x72;&#x69;&#112;&#64;&#x64;&#x61;&#121;&#x74;&#114;&#x69;&#112;&#46;&#x63;&#111;&#x6d;">&#100;&#97;&#121;&#x74;&#x72;&#x69;&#112;&#64;&#x64;&#x61;&#121;&#x74;&#114;&#x69;&#112;&#46;&#x63;&#111;&#x6d;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
+            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#100;&#97;&#121;&#116;&#x72;&#x69;&#x70;&#x40;&#100;&#x61;&#x79;&#x74;&#x72;&#105;&#112;&#x2e;&#x63;&#111;&#x6d;">&#100;&#97;&#121;&#116;&#x72;&#x69;&#x70;&#x40;&#100;&#x61;&#x79;&#x74;&#x72;&#105;&#112;&#x2e;&#x63;&#111;&#x6d;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
             <table>
                <thead>
                   <tr>
@@ -2587,6 +2587,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <li>in the period 48-24 hours before the departure, it is recommended to check the assigned drivers every 4 hours;</li>
                <li>in the last 24 hours before the departure, it is recommended to check the assigned drivers every hour.</li>
             </ul>
+            <p>If you have <a href="#webhooks">webhooks</a> turned on, the <code>DriverAssigned</code> event tells you when the driver or the vehicle changes, with the new driver and vehicle details.</p>
             <blockquote>
                <p>To get drivers currently assigned to a trip</p>
             </blockquote>
@@ -2607,6 +2608,8 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <span class="hljs-attr">&quot;profilePhoto&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;link to image of driver&#x27;s profile photo&quot;</span><span class="hljs-punctuation">,</span>
             <span class="hljs-attr">&quot;vehicle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
                 <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mercedes-Benz E-class&quot;</span><span class="hljs-punctuation">,</span>
+                <span class="hljs-attr">&quot;make&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mercedes-Benz&quot;</span><span class="hljs-punctuation">,</span>
+                <span class="hljs-attr">&quot;model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E-class&quot;</span><span class="hljs-punctuation">,</span>
                 <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Black&quot;</span><span class="hljs-punctuation">,</span>
                 <span class="hljs-attr">&quot;licensePlate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;XXXXXX&quot;</span>
             <span class="hljs-punctuation">}</span>
@@ -2631,6 +2634,8 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <span class="hljs-attr">&quot;profilePhoto&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;link to driver&#x27;s profile photo image&quot;</span><span class="hljs-punctuation">,</span>
             <span class="hljs-attr">&quot;vehicle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
                 <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mercedes-Benz E-class&quot;</span><span class="hljs-punctuation">,</span>
+                <span class="hljs-attr">&quot;make&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mercedes-Benz&quot;</span><span class="hljs-punctuation">,</span>
+                <span class="hljs-attr">&quot;model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E-class&quot;</span><span class="hljs-punctuation">,</span>
                 <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Black&quot;</span><span class="hljs-punctuation">,</span>
                 <span class="hljs-attr">&quot;licensePlate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;XXXXXX&quot;</span>
             <span class="hljs-punctuation">}</span>
@@ -2640,7 +2645,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Jack Smith&quot;</span><span class="hljs-punctuation">,</span>
             <span class="hljs-attr">&quot;phoneNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;+1 628 201 9501&quot;</span><span class="hljs-punctuation">,</span>
             <span class="hljs-attr">&quot;vehicle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-                <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;BMW 5 Series&quot;</span>
+                <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Sedan&quot;</span>
             <span class="hljs-punctuation">}</span>
         <span class="hljs-punctuation">}</span>
     <span class="hljs-punctuation">]</span>
@@ -2688,6 +2693,383 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
+            <h2 id="webhooks">Webhooks</h2>
+            <p>Webhooks give you real-time updates on your bookings.</p>
+            <p>Failed webhooks are not retried, so the <a href="#trip-details">/details</a>, <a href="#trip-drivers">/drivers</a> and <a href="#trip-tracking">/tracking</a> endpoints remain the source of truth.</p>
+            <h3 id="turning-webhooks-on">Turning webhooks on</h3>
+            <ol>
+               <li>Build an endpoint as described in <a href="#your-endpoint">Your endpoint</a>.</li>
+               <li>Send <a href="mailto:&#x70;&#97;&#114;&#x74;&#x6e;&#x65;&#x72;&#115;&#64;&#100;&#97;&#x79;&#x74;&#114;&#x69;&#112;&#46;&#x63;&#111;&#109;">&#x70;&#97;&#114;&#x74;&#x6e;&#x65;&#x72;&#115;&#64;&#100;&#97;&#x79;&#x74;&#114;&#x69;&#112;&#46;&#x63;&#111;&#109;</a> the endpoint&#39;s URL and a secret key of your choice, for the sandbox first.</li>
+               <li>Daytrip turns webhooks on for your sandbox API key. Test them as described in <a href="#testing-webhooks-on-the-sandbox">Testing on the sandbox</a>.</li>
+               <li>Send the production URL and a different secret key. Daytrip turns webhooks on in production.</li>
+            </ol>
+            <p>The URL and the secret key are set per environment. To change either, or to turn webhooks off, write to <a href="mailto:&#x70;&#97;&#114;&#x74;&#110;&#101;&#114;&#115;&#64;&#x64;&#x61;&#121;&#116;&#x72;&#x69;&#112;&#x2e;&#99;&#111;&#x6d;">&#x70;&#97;&#114;&#x74;&#110;&#101;&#114;&#115;&#64;&#x64;&#x61;&#121;&#116;&#x72;&#x69;&#112;&#x2e;&#99;&#111;&#x6d;</a>.</p>
+            <h3 id="your-endpoint">Your endpoint</h3>
+            <blockquote>
+               <p>Example request Daytrip sends to your endpoint:</p>
+            </blockquote>
+            <pre class="highlight bash"><code>curl -X POST https://partner.example.com/daytrip/webhooks \
+  -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
+  -H <span class="hljs-string">&quot;x-api-key: your-webhook-secret&quot;</span> \
+  -d <span class="hljs-string">&#x27;{
+    &quot;eventId&quot;: &quot;0b8f3c52-6c1e-4f0a-9a7d-2f4b9e1c7d36&quot;,
+    &quot;eventType&quot;: &quot;TripStatusChanged&quot;,
+    &quot;occurredAt&quot;: &quot;2027-06-10T07:24:09Z&quot;,
+    &quot;bookingId&quot;: &quot;8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14&quot;,
+    &quot;bookingReference&quot;: &quot;S46UGM73&quot;,
+    &quot;externalId&quot;: &quot;your-booking-123&quot;,
+    &quot;data&quot;: {
+        &quot;status&quot;: &quot;DriverArrived&quot;,
+        &quot;driverId&quot;: &quot;4381b73d-be1d-4d7d-bf7c-cdde5292c1b9&quot;,
+        &quot;position&quot;: { &quot;lat&quot;: 50.10079, &quot;lon&quot;: 14.26004 }
+    }
+}&#x27;</span></code></pre>
+            <ul>
+               <li>The URL must start with <code>https://</code>.</li>
+               <li>Every request is a <code>POST</code> with a JSON body and the <code>Content-Type: application/json</code> header.</li>
+               <li>Every request carries your secret key in the <code>x-api-key</code> header. Reject a request whose <code>x-api-key</code> is not your secret key. Compare the whole value.</li>
+               <li>The secret key can be up to 512 characters long and can contain only printable ASCII characters, without spaces. Use a long random value, and a different one in each environment.</li>
+               <li>Answer with any <code>2xx</code> status code within 5 seconds. Daytrip ignores the response body. Store the event and process it after you answer, so that a slow step on your side does not make the request time out.</li>
+               <li>Your endpoint must answer the request itself. Daytrip does not follow redirects.</li>
+               <li>All event types are sent to the same endpoint. We may add new event types and status values later. If you receive one you do not recognize, return a <code>2xx</code> status code and ignore it.</li>
+            </ul>
+            <h3 id="webhook-request-body">Webhook request body</h3>
+            <blockquote>
+               <p>Example of a booking with no <code>externalId</code>:</p>
+            </blockquote>
+            <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;eventId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;7c2d1a90-3e55-4b8e-8f61-0d4a6b2c9e17&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;BookingCancelled&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;occurredAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-06-09T16:02:51Z&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;S46UGM73&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+            <p>Every request has the same outer fields. Only <code>data</code> differs: it carries event-specific information, and its fields depend on <code>eventType</code>.</p>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Property</th>
+                     <th>Type</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>eventId</td>
+                     <td>string</td>
+                     <td>Unique id of this event (UUID). If you receive the same <code>eventId</code> twice, process it once.</td>
+                  </tr>
+                  <tr>
+                     <td>eventType</td>
+                     <td>string</td>
+                     <td>Type of the event: <code>DriverAssigned</code>, <code>TripStatusChanged</code>, <code>DriverLocation</code> or <code>BookingCancelled</code>. See <a href="#webhook-event-types">Webhook event types</a>.</td>
+                  </tr>
+                  <tr>
+                     <td>occurredAt</td>
+                     <td>string</td>
+                     <td>UTC timestamp of when the event happened, such as <code>2027-06-10T07:24:09Z</code>. Not the time the request was sent.</td>
+                  </tr>
+                  <tr>
+                     <td>bookingId</td>
+                     <td>string</td>
+                     <td>Id of the booking, as returned by <a href="#trip-book">/book</a>.</td>
+                  </tr>
+                  <tr>
+                     <td>bookingReference</td>
+                     <td>string</td>
+                     <td>Reference of the booking, as returned by <a href="#trip-book">/book</a>.</td>
+                  </tr>
+                  <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>Optional. The <code>externalId</code> you sent with <a href="#trip-book">/book</a>. Missing when you sent none.</td>
+                  </tr>
+                  <tr>
+                     <td>data</td>
+                     <td>object</td>
+                     <td>Event-specific information. An empty object for <code>BookingCancelled</code>.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <p>All timestamps are ISO 8601 strings in UTC, to the second. An optional field that has no value is left out of the body. It is never <code>null</code>.</p>
+            <h3 id="webhook-event-types">Webhook event types</h3>
+            <table>
+               <thead>
+                  <tr>
+                     <th>eventType</th>
+                     <th>Sent when</th>
+                     <th>data</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>DriverAssigned</td>
+                     <td>A driver accepts the trip, another driver is assigned instead, or the driver&#39;s vehicle changes.</td>
+                     <td><a href="#webhookdriver">WebhookDriver</a></td>
+                  </tr>
+                  <tr>
+                     <td>TripStatusChanged</td>
+                     <td>A tracked trip moves to its next step, or the passenger did not show up.</td>
+                     <td><a href="#webhooktripstatus">WebhookTripStatus</a></td>
+                  </tr>
+                  <tr>
+                     <td>DriverLocation</td>
+                     <td>The driver of a tracked trip reports a new position. At most one every 30 seconds per booking.</td>
+                     <td><a href="#webhookdriverlocation">WebhookDriverLocation</a></td>
+                  </tr>
+                  <tr>
+                     <td>BookingCancelled</td>
+                     <td>Daytrip cancelled the booking, for example customer support at your request. Not sent when you cancel with <a href="#trip-cancel">/cancel</a>.</td>
+                     <td>empty object</td>
+                  </tr>
+               </tbody>
+            </table>
+            <h4 id="driverassigned">DriverAssigned</h4>
+            <blockquote>
+               <p>Example of a driver assigned with a known car:</p>
+            </blockquote>
+            <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;eventId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;3f9a6d21-8b0c-4e7f-a512-6c8d2e4b1f09&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DriverAssigned&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;occurredAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-06-07T12:41:30Z&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;S46UGM73&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;your-booking-123&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;driverId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4381b73d-be1d-4d7d-bf7c-cdde5292c1b9&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;John D.&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;phoneNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;+16282019501&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;profilePhoto&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://example.com/driver-profile-photo.jpg&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;vehicle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mercedes-Benz E-class&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;make&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Mercedes-Benz&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;model&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;E-class&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;color&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Black&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;licensePlate&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;1AB 2345&quot;</span>
+        <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+            <blockquote>
+               <p>Example of a driver assigned before the exact car is known:</p>
+            </blockquote>
+            <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;eventId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;e41b7c08-2d93-4a6f-b8e5-91c0f3a7d254&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DriverAssigned&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;occurredAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-06-07T12:41:30Z&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;S46UGM73&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;driverId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4381b73d-be1d-4d7d-bf7c-cdde5292c1b9&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;John D.&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;phoneNumber&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;+16282019501&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;vehicle&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;title&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Sedan&quot;</span>
+        <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+            <p>Sent when a driver accepts the trip, when another driver is assigned instead, and when the driver&#39;s vehicle changes. Each request carries the full driver and vehicle information. A change of both the driver and the vehicle at once can send two <code>DriverAssigned</code> events. Use <code>occurredAt</code> to keep the latest.</p>
+            <p>A driver removed from the trip without a replacement sends no event, and neither does a driver with no phone number on file. The <a href="#trip-drivers">/drivers</a> endpoint always shows who is assigned now.</p>
+            <h4 id="tripstatuschanged">TripStatusChanged</h4>
+            <blockquote>
+               <p>Example of the driver on the way to the pickup:</p>
+            </blockquote>
+            <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;eventId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;9a1e5f37-c4b2-4d80-8e6a-3b7f0d2c5e81&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TripStatusChanged&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;occurredAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-06-10T06:58:02Z&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;S46UGM73&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;your-booking-123&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DriverOnTheWay&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;driverId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4381b73d-be1d-4d7d-bf7c-cdde5292c1b9&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;position&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;lat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50.08804</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;lon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">14.42076</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+            <blockquote>
+               <p>Example of a passenger who did not show up:</p>
+            </blockquote>
+            <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;eventId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;c6d8e2a4-71f3-4b95-a0c7-5e9b1d3f8a62&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;TripStatusChanged&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;occurredAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-06-10T08:31:47Z&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;S46UGM73&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;your-booking-123&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;status&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;NoShow&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;driverId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4381b73d-be1d-4d7d-bf7c-cdde5292c1b9&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;position&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;lat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50.10079</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;lon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">14.26004</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+            <table>
+               <thead>
+                  <tr>
+                     <th>status</th>
+                     <th>Meaning</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>DriverOnTheWay</td>
+                     <td>The driver started tracking the trip and is on the way to the pickup.</td>
+                  </tr>
+                  <tr>
+                     <td>DriverArrived</td>
+                     <td>The driver arrived at the pickup.</td>
+                  </tr>
+                  <tr>
+                     <td>PassengerOnBoard</td>
+                     <td>The passenger is in the car and the trip has started.</td>
+                  </tr>
+                  <tr>
+                     <td>Completed</td>
+                     <td>The trip ended.</td>
+                  </tr>
+                  <tr>
+                     <td>NoShow</td>
+                     <td>The passenger did not show up and Daytrip cancelled the booking. <code>position</code> is where the driver waited, or the pickup point. No <code>BookingCancelled</code> is sent for this cancellation.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <p>The first four statuses are sent only for trips the driver tracks. Not every trip is tracked: a trip without tracking sends no <code>TripStatusChanged</code> until a possible <code>NoShow</code>. <code>occurredAt</code> is the time the driver&#39;s app recorded each step.</p>
+            <p>The order in which statuses arrive is not guaranteed. Build the timeline of the trip from <code>occurredAt</code>, not from the order of the requests, and never replace a status with one that has an earlier <code>occurredAt</code>.</p>
+            <ul>
+               <li><code>DriverArrived</code> can be missing. When the arrival at the pickup is not detected, or only after the passenger got on board, the trip goes from <code>DriverOnTheWay</code> straight to <code>PassengerOnBoard</code>.</li>
+               <li>When the driver&#39;s phone was offline, several statuses can arrive one right after another, each with its own <code>occurredAt</code>.</li>
+               <li>When the driver stops tracking and starts it again, <code>DriverOnTheWay</code> is sent again.</li>
+               <li>For <code>NoShow</code>, <code>occurredAt</code> is the time of the cancellation. After <code>NoShow</code> the booking has status <code>Cancelled</code> in <a href="#trip-details">/details</a>. The booking can show <code>Cancelled</code> there a moment before the <code>NoShow</code> reaches you.</li>
+            </ul>
+            <h4 id="driverlocation">DriverLocation</h4>
+            <blockquote>
+               <p>Example of a driver position:</p>
+            </blockquote>
+            <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;eventId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;5b0f2e86-9d4c-4a13-b7e1-8c6a2f0d4e95&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;eventType&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DriverLocation&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;occurredAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-06-10T07:12:30Z&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;8d2f6c1e-4b7a-4e39-9c51-2a7f0e3b6d14&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;S46UGM73&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;your-booking-123&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;driverId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;4381b73d-be1d-4d7d-bf7c-cdde5292c1b9&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;timestamp&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2027-06-10T07:12:30Z&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;position&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;lat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50.09452</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;lon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">14.33718</span> <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre>
+            <p>Sent while the driver tracks the trip, with the same positions the <a href="#trip-tracking">/tracking</a> endpoint returns. You get at most one position every 30 seconds per booking. While the driver stands still, or the phone has no connection, no positions are sent. A position can arrive just before <code>DriverOnTheWay</code> or just after <code>Completed</code>: order positions by <code>timestamp</code>, not by arrival.</p>
+            <h4 id="bookingcancelled">BookingCancelled</h4>
+            <p>Sent when Daytrip cancels the booking, for example when customer support cancels it at your request. <code>data</code> is an empty object and <code>occurredAt</code> is the time of the cancellation. A cancellation you make with <a href="#trip-cancel">/cancel</a> sends no webhook, and a cancellation because the passenger did not show up is sent as <code>TripStatusChanged</code> with status <code>NoShow</code> instead.</p>
+            <h3 id="webhook-data-types">Webhook data types</h3>
+            <h4 id="webhookdriver">WebhookDriver</h4>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Property</th>
+                     <th>Type</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>driverId</td>
+                     <td>string</td>
+                     <td>Unique id of the driver. The same id as in <a href="#trip-drivers">/drivers</a> and <a href="#trip-tracking">/tracking</a>.</td>
+                  </tr>
+                  <tr>
+                     <td>name</td>
+                     <td>string</td>
+                     <td>Name of the driver, as <a href="#trip-drivers">/drivers</a> returns it.</td>
+                  </tr>
+                  <tr>
+                     <td>phoneNumber</td>
+                     <td>string</td>
+                     <td>Phone number of the driver in the international format without spaces, such as <code>+16282019501</code>.</td>
+                  </tr>
+                  <tr>
+                     <td>profilePhoto</td>
+                     <td>string</td>
+                     <td>Optional. Link to the driver&#39;s profile photo if available.</td>
+                  </tr>
+                  <tr>
+                     <td>vehicle</td>
+                     <td>object - <a href="#driversvehicle">DriversVehicle</a></td>
+                     <td>The driver&#39;s vehicle. When the exact car is not known yet, only <code>title</code> is present and holds the vehicle type, such as <code>Sedan</code>.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <h4 id="webhooktripstatus">WebhookTripStatus</h4>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Property</th>
+                     <th>Type</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>status</td>
+                     <td>string</td>
+                     <td><code>DriverOnTheWay</code>, <code>DriverArrived</code>, <code>PassengerOnBoard</code>, <code>Completed</code> or <code>NoShow</code>.</td>
+                  </tr>
+                  <tr>
+                     <td>driverId</td>
+                     <td>string</td>
+                     <td>Id of the driver of the trip.</td>
+                  </tr>
+                  <tr>
+                     <td>position</td>
+                     <td>object - <a href="#position">Position</a></td>
+                     <td>Optional. Where the driver was when the status changed; for <code>NoShow</code>, where the driver waited or the pickup point. Missing when no reliable position is known, for example when a trip is completed automatically.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <h4 id="webhookdriverlocation">WebhookDriverLocation</h4>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Property</th>
+                     <th>Type</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>driverId</td>
+                     <td>string</td>
+                     <td>Id of the driver.</td>
+                  </tr>
+                  <tr>
+                     <td>timestamp</td>
+                     <td>string</td>
+                     <td>UTC timestamp of when the driver&#39;s phone recorded the position. The same as <code>occurredAt</code>.</td>
+                  </tr>
+                  <tr>
+                     <td>position</td>
+                     <td>object - <a href="#position">Position</a></td>
+                     <td>Position of the driver.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <h3 id="delivery-rules">Delivery rules</h3>
+            <ul>
+               <li><strong>Each event is sent once.</strong> A request that fails, times out or gets a non-<code>2xx</code> answer is not repeated. If your endpoint was down, read the current state from <a href="#trip-details">/details</a>, <a href="#trip-drivers">/drivers</a> and <a href="#trip-tracking">/tracking</a>.</li>
+               <li><strong>Order is not guaranteed.</strong> Events can arrive in a different order than they happened, the statuses of one trip included. Use <code>occurredAt</code> to decide which information is newer.</li>
+               <li><strong>The same information can arrive more than once.</strong> For example, a change of both the driver and the vehicle sends two <code>DriverAssigned</code> events with the same driver. Make the handling of each event safe to repeat. An <code>eventId</code> is never reused for another event.</li>
+               <li><strong>Only the first vehicle is reported.</strong> For a booking with several vehicles, webhooks describe the driver and the trip of the first vehicle. Read the other drivers and their positions from <a href="#trip-drivers">/drivers</a> and <a href="#trip-tracking">/tracking</a>.</li>
+               <li><strong>Optional fields are left out</strong>, never sent as <code>null</code>. See the tables above for which fields can be missing.</li>
+               <li><strong>New event types and status values can be added.</strong> Ignore the ones you do not know, and answer them with a <code>2xx</code> status code too.</li>
+            </ul>
+            <h3 id="testing-webhooks-on-the-sandbox">Testing webhooks on the sandbox</h3>
+            <ol>
+               <li>Send <a href="mailto:&#112;&#97;&#x72;&#x74;&#x6e;&#x65;&#114;&#115;&#x40;&#100;&#x61;&#121;&#x74;&#x72;&#105;&#112;&#x2e;&#x63;&#111;&#x6d;">&#112;&#97;&#x72;&#x74;&#x6e;&#x65;&#114;&#115;&#x40;&#100;&#x61;&#121;&#x74;&#x72;&#105;&#112;&#x2e;&#x63;&#111;&#x6d;</a> your sandbox endpoint URL and secret key.</li>
+               <li>Check that your endpoint rejects a request without the right <code>x-api-key</code> and answers a valid one with a <code>2xx</code> status code within 5 seconds.</li>
+               <li>Make a booking on the sandbox and send its <code>bookingReference</code> to <a href="mailto:&#x70;&#x61;&#x72;&#116;&#x6e;&#x65;&#x72;&#x73;&#x40;&#x64;&#x61;&#x79;&#116;&#x72;&#x69;&#112;&#46;&#x63;&#111;&#109;">&#x70;&#x61;&#x72;&#116;&#x6e;&#x65;&#x72;&#x73;&#x40;&#x64;&#x61;&#x79;&#116;&#x72;&#x69;&#112;&#46;&#x63;&#111;&#109;</a>. Daytrip runs events for it with you: a driver assigned and changed, the statuses of a tracked trip with driver positions, a no-show and a cancellation.</li>
+               <li>Check that each event updates your booking, and that <a href="#trip-drivers">/drivers</a> and <a href="#trip-tracking">/tracking</a> show the same driver, matched by <code>driverId</code>.</li>
+               <li>When the sandbox run works, send your production URL and secret key, and Daytrip turns webhooks on in production.</li>
+            </ol>
             <h2 id="trip-api-data-types">Trip API Data Types</h2>
             <p>Below is a documentation of all object entities returned by the Daytrip API endpoints.</p>
             <h3 id="tripoption">TripOption</h3>
@@ -3291,7 +3673,17 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>title</td>
                      <td>string</td>
-                     <td>Make and model of the vehicle.</td>
+                     <td>Make and model of the vehicle, such as <code>Mercedes-Benz E-class</code>. When the exact car is not known, the vehicle type, such as <code>Sedan</code>.</td>
+                  </tr>
+                  <tr>
+                     <td>make</td>
+                     <td>string</td>
+                     <td>Optional. Make of the vehicle, such as <code>Mercedes-Benz</code>. Present when the exact car is known.</td>
+                  </tr>
+                  <tr>
+                     <td>model</td>
+                     <td>string</td>
+                     <td>Optional. Model of the vehicle, such as <code>E-class</code>. Present when the exact car is known.</td>
                   </tr>
                   <tr>
                      <td>color</td>
@@ -5810,13 +6202,14 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <h2 id="can-i-cancel-a-booking-created-via-the-api">Can I cancel a booking created via the API?</h2>
             <p>Yes, you can cancel a booking if it&#39;s departure is more than 24 hours in the future - this threshold is a subject to change.</p>
             <h2 id="once-a-booking-is-created-can-it-be-cancelled-or-changed-by-daytrip">Once a booking is created, can it be cancelled or changed by Daytrip?</h2>
-            <p>No, once a booking is created by calling our API, it is confirmed and guaranteed by Daytrip to be fulfilled. You do not need to subscribe to any booking status changes.</p>
+            <p>Once a booking is created by calling our API, it is confirmed and guaranteed by Daytrip to be fulfilled. Daytrip customer support can still cancel it, for example at your request or when the passenger did not show up for the pickup. Check the current status with the <a href="#trip-details">/details</a> endpoint. If you turn on <a href="#webhooks">webhooks</a>, you are also notified: a cancellation by Daytrip is sent as <code>BookingCancelled</code>, and a cancellation because the passenger did not show up as <code>TripStatusChanged</code> with status <code>NoShow</code>. A webhook that fails is not sent again, so keep checking <a href="#trip-details">/details</a> even with webhooks turned on.</p>
             <h2 id="does-the-daytrip-api-handle-payments">Does the Daytrip API handle payments?</h2>
             <p>No, the Daytrip API does not handle payments. You are responsible for collecting online payments from the customers. You are also responsible for any currency conversion for display purposes (the API returns prices in the currency stated in the <code>currency</code> property of each response: EUR or USD based on the country of the trip, unless another currency was agreed for your account). In the Trip API the response of the book endpoint has no <code>currency</code> property: its prices are in the currency of the search response the option came from, so keep that currency with the booking. The details endpoint returns it again. Your company will be invoiced by Daytrip for the trips you book with us.</p>
             <h2 id="is-the-amount-of-requests-for-the-daytrip-api-limited">Is the amount of requests for the Daytrip API limited?</h2>
             <p>You can send up to 2000 requests per minute to each endpoint. Requests over the limit are rejected with the 429 HTTP status code and a <code>Retry-After</code> header.</p>
             <h1 id="change-log">Change Log</h1>
             <ul>
+               <li><strong>2026-12-11</strong>: Added <a href="#webhooks">webhooks</a> to the Trip API: Daytrip can send your endpoint the assigned driver and vehicle, the status of a tracked trip, the driver&#39;s live position and cancellations made by Daytrip. The <a href="#trip-drivers">/drivers</a> endpoint now returns the <code>make</code> and <code>model</code> of the vehicle in <a href="#driversvehicle">DriversVehicle</a>.</li>
                <li><strong>2026-11-11</strong>: Trip API documentation corrected to match the API: shared trips are no longer offered, so they were removed from the documentation together with the <code>includeShared</code> parameter and the properties only they used; the <a href="#trip-customize">/customize</a> endpoint adds the selected stops to the stops already included in the option; a search with no available trip returns an empty <code>options</code> list; rules for removing values with <a href="#trip-update">/update</a>; <code>expiresAt</code> of options; the 429 status code. Example requests and responses of the Trip API and the Hourly Ride search were replaced with ones that return data on the sandbox. Added the <a href="#ai-coding-agents">Trip API integration guide for AI coding agents</a>.</li>
                <li><strong>2026-10-06</strong>: Added vehicle type <code>PremiumVan</code> to the Trip API and Hourly Ride API <a href="#vehicle">Vehicle</a> object. The <a href="#daytripvehicle">Day Trips API</a> returns the same vehicle as <code>premiumVan</code>.</li>
                <li><strong>2026-09-11</strong>: Trip API: added <code>over18</code> to <a href="#passengerdetail">PassengerDetail</a> as the way to confirm the lead passenger is an adult; <code>birthday</code> is deprecated and only required when <code>over18</code> is not sent. Responses now include <code>over18: true</code> for the lead passenger, matching the Hourly Ride API.</li>

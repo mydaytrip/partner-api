@@ -24,7 +24,7 @@ Hard rules. Each one prevents a bug that real integrations have shipped:
 10. **Branch on the HTTP status code.** `message` is for logs and for humans. Section 7 lists the current messages so you can show a useful text, but the recovery logic there never needs them.
 11. **Tolerate change.** Ignore unknown response fields. Treat `vehicle.type`, `type`, `status` and `adjustmentReason` as open sets: an unknown value must not crash the client. Treat every field marked optional below as possibly absent.
 12. **Prices are decimal numbers in the response `currency`**, not integers and not minor units (`260` means 260.00, and `259.5` is possible). The API takes no payment: you charge your customer, Daytrip invoices you.
-13. **There are no webhooks.** Read state with the details, drivers and tracking endpoints.
+13. **Booking updates are available in two ways.** Pull: read the current state with the details, drivers and tracking endpoints. Push: optional webhooks, which Daytrip sends to the partner's endpoint when something changes; if the partner has them turned on, implement the receiver of section 5. Each webhook is sent once and never retried, so the endpoints remain the source of truth: use webhooks for timely updates and the endpoints to confirm the state and catch up.
 
 Deliver, at minimum: a typed client with one method per endpoint, the error mapping of section 7, the booking recovery procedure, and tests for the cases in section 9.
 
@@ -72,6 +72,8 @@ Success is any 2xx status: GET endpoints answer 200 and POST endpoints answer 20
 URL-encode `externalId` when you put it in the path.
 
 Typical flow: search → (customize) → book → details / drivers / tracking → (update) → (cancel).
+
+Optional webhooks go the other way: Daytrip sends `POST` requests to an HTTPS endpoint the partner builds. See "Webhooks" in sections 4 and 5.
 
 ---
 
@@ -326,9 +328,13 @@ type DriversResponse = {
         name: string;
         phoneNumber: string;               // with country code
         profilePhoto?: string;             // URL
-        vehicle: { title: string; color?: string; licensePlate?: string };
+        vehicle: DriversVehicle;
     }>;
 };
+
+// title is "Make Model", or the vehicle type (such as "Sedan") when the exact car is not known yet.
+// make and model are present only when the exact car is known.
+type DriversVehicle = { title: string; make?: string; model?: string; color?: string; licensePlate?: string };
 
 // GET /trip/tracking/{bookingId}
 type TrackingResponse = {
@@ -339,6 +345,48 @@ type TrackingResponse = {
     }>;
 };
 ```
+
+### Webhooks
+
+```ts
+// POST from Daytrip to your endpoint. Header: x-api-key: <your webhook secret>. Body:
+type WebhookEvent = {
+    eventId: string;                       // UUID, unique per event
+    eventType: "DriverAssigned" | "TripStatusChanged" | "DriverLocation" | "BookingCancelled" | string;
+    occurredAt: string;                    // when it happened, UTC, e.g. "2027-06-10T07:24:09Z"
+    bookingId: string;
+    bookingReference: string;
+    externalId?: string;                   // absent when you booked without one
+    data: WebhookDriver | WebhookTripStatus | WebhookDriverLocation | Record<string, never>;
+};
+
+// eventType "DriverAssigned": driver accepted, driver replaced, or vehicle changed. Full replacement.
+type WebhookDriver = {
+    driverId: string;
+    name: string;
+    phoneNumber: string;                   // E.164 without spaces, e.g. "+16282019501"
+    profilePhoto?: string;
+    vehicle: DriversVehicle;
+};
+
+// eventType "TripStatusChanged"
+type WebhookTripStatus = {
+    status: "DriverOnTheWay" | "DriverArrived" | "PassengerOnBoard" | "Completed" | "NoShow" | string;
+    driverId: string;
+    position?: { lat: number; lon: number };
+};
+
+// eventType "DriverLocation": at most one every 30 s per booking
+type WebhookDriverLocation = {
+    driverId: string;
+    timestamp: string;                     // when the phone recorded the position, UTC; equals occurredAt
+    position: { lat: number; lon: number };
+};
+
+// eventType "BookingCancelled": Daytrip cancelled the booking; data is {}
+```
+
+Optional fields are left out, never `null`.
 
 ### Errors
 
@@ -428,6 +476,22 @@ Some places cannot be reached by car or have a fixed meeting point (old towns, p
 - The driver can change. Refresh before you show driver details to the customer, and again shortly before departure. The answer is cached for about 10 minutes on Daytrip's side, so polling faster than that returns the same data.
 - A trip with several vehicles has several drivers. Match tracking positions to drivers by `driverId`.
 - `driverPositions` holds the latest known position per driver and is empty when no position is available, which is the normal state except around the time of the trip. Not every trip is tracked. Poll only close to departure and during the trip, at an interval of 15 seconds or longer, and stay within the rate limit across all your bookings.
+
+### Webhooks
+
+Only if the partner has webhooks turned on. The partner sends partners@daytrip.com an HTTPS URL and a secret per environment; Daytrip turns them on.
+
+- The receiver is one HTTPS endpoint for every event type. Reject a request whose `x-api-key` header is not the configured secret (compare in constant time). The secret is printable ASCII without spaces, at most 512 characters; keep it in configuration, per environment.
+- Answer any `2xx` within 5 seconds, before doing any work: store the event, answer, then process it. Daytrip ignores the response body and does not follow redirects.
+- Each event is sent once. A failed, slow or non-2xx delivery is not retried. Do not rely on webhooks alone: keep reading details, drivers and tracking as described above, and resynchronise from them after any outage of your endpoint.
+- Order is not guaranteed, not even for the statuses of one trip. Build the trip's status timeline from `occurredAt`, never from arrival order. Compare `occurredAt` and never overwrite newer state with an older event. For `DriverLocation`, order by `data.timestamp`.
+- Processing must be idempotent. Store `eventId` and skip one you have already processed. One change can also send two events with the same content (a change of both driver and vehicle sends two `DriverAssigned`).
+- Unknown `eventType` and `status` values: answer `2xx` and ignore them.
+- `DriverAssigned` carries the whole driver and vehicle: replace what you have. A driver removed without a replacement, or one with no phone number on file, sends nothing; the drivers endpoint shows it.
+- `TripStatusChanged` statuses `DriverOnTheWay`, `DriverArrived`, `PassengerOnBoard`, `Completed` come only for tracked trips. `DriverArrived` can be missing, several can arrive at once after the driver's phone was offline, and `DriverOnTheWay` can repeat if the driver restarts tracking. `position` can be absent.
+- `NoShow` means the passenger did not come and Daytrip cancelled the booking: details then shows `status: "Cancelled"`, and `occurredAt` is the cancellation time. No `BookingCancelled` is sent for it.
+- `BookingCancelled` means Daytrip cancelled the booking. A cancel through your own cancel call sends no webhook.
+- Webhooks describe only the first vehicle of a booking. For a multi-vehicle booking, read the other drivers and positions from the drivers and tracking endpoints.
 
 ---
 
@@ -591,6 +655,7 @@ Run these against the sandbox before requesting a production key. Use a departur
 16. Search from an airport by IATA code on a route where the pickup point is adjusted (on the sandbox: `originType=iata&origin=PRG` to the centre of Prague, `50.0755, 14.4378`): `pickUp.state` is `adjusted` with `adjustmentReason: "airport_pickup"`, your UI shows the adjusted point, and after booking you show `meetingPosition.instructions` to the customer when the response has it.
 17. A request without the API key returns 401 and your client reports a configuration error rather than "no results".
 18. Every call logs the response `x-correlation-id`.
+19. If webhooks are used: the receiver rejects a request with a wrong or missing `x-api-key`, answers a valid one with `2xx` within 5 seconds, ignores an unknown `eventType`, and processes a repeated `eventId` once. Then ask partners@daytrip.com to run events on a sandbox booking and check each one updates the booking.
 
 ---
 
