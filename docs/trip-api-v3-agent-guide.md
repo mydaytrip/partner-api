@@ -24,7 +24,7 @@ Hard rules. Each one prevents a bug that real integrations have shipped:
 10. **Branch on the HTTP status code.** `message` is for logs and for humans. Section 7 lists the current messages so you can show a useful text, but the recovery logic there never needs them.
 11. **Tolerate change.** Ignore unknown response fields. Treat `vehicle.type`, `type`, `status` and `adjustmentReason` as open sets: an unknown value must not crash the client. Treat every field marked optional below as possibly absent.
 12. **Prices are decimal numbers in the response `currency`**, not integers and not minor units (`260` means 260.00, and `259.5` is possible). The API takes no payment: you charge your customer, Daytrip invoices you.
-13. **Webhooks are optional and only a signal.** If the partner has them turned on, implement the receiver of section 5. Each event is sent once and never retried, so the details, drivers and tracking endpoints stay the source of truth.
+13. **Booking updates are available in two ways.** Pull: read the current state with the details, drivers and tracking endpoints. Push: optional webhooks, which Daytrip sends to the partner's endpoint when something changes; if the partner has them turned on, implement the receiver of section 5. Each webhook is sent once and never retried, so the endpoints remain the source of truth: use webhooks for timely updates and the endpoints to confirm the state and catch up.
 
 Deliver, at minimum: a typed client with one method per endpoint, the error mapping of section 7, the booking recovery procedure, and tests for the cases in section 9.
 

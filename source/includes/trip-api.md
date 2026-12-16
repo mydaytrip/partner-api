@@ -2104,7 +2104,7 @@ Replace `bookingId` with the id of the booking you want to retrieve drivers and 
 
 Webhooks give you real-time updates on your bookings.
 
-Webhooks are optional. The [/details](#trip-details), [/drivers](#trip-drivers) and [/tracking](#trip-tracking) endpoints remain the source of truth.
+Failed webhooks are not retried, so the [/details](#trip-details), [/drivers](#trip-drivers) and [/tracking](#trip-tracking) endpoints remain the source of truth.
 
 ### Turning webhooks on
 
@@ -2285,7 +2285,6 @@ A driver removed from the trip without a replacement sends no event, and neither
 The first four statuses are sent only for trips the driver tracks. Not every trip is tracked: a trip without tracking sends no `TripStatusChanged` until a possible `NoShow`. `occurredAt` is the time the driver's app recorded each step.
 
 The order in which statuses arrive is not guaranteed. Build the timeline of the trip from `occurredAt`, not from the order of the requests, and never replace a status with one that has an earlier `occurredAt`.
-
 
 - `DriverArrived` can be missing. When the arrival at the pickup is not detected, or only after the passenger got on board, the trip goes from `DriverOnTheWay` straight to `PassengerOnBoard`.
 - When the driver's phone was offline, several statuses can arrive one right after another, each with its own `occurredAt`.
