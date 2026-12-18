@@ -24,9 +24,9 @@ Hard rules. Each one prevents a bug that real integrations have shipped:
 10. **Branch on the HTTP status code.** `message` is for logs and for humans. Section 7 lists the current messages so you can show a useful text, but the recovery logic there never needs them.
 11. **Tolerate change.** Ignore unknown response fields. Treat `vehicle.type`, `type`, `status` and `adjustmentReason` as open sets: an unknown value must not crash the client. Treat every field marked optional below as possibly absent.
 12. **Prices are decimal numbers in the response `currency`**, not integers and not minor units (`260` means 260.00, and `259.5` is possible). The API takes no payment: you charge your customer, Daytrip invoices you.
-13. **Booking updates are available in two ways.** Pull: read the current state with the details, drivers and tracking endpoints. Push: optional webhooks, which Daytrip sends to the partner's endpoint when something changes; if the partner has them turned on, implement the receiver of section 5. Each webhook is sent once and never retried, so the endpoints remain the source of truth: use webhooks for timely updates and the endpoints to confirm the state and catch up.
+13. **Before you implement booking updates, explain the two options to the implementer and ask which one they want.** Pull: your backend reads the current state with the details, drivers and tracking endpoints. Push: Daytrip sends events to an HTTPS endpoint the implementer builds (section 5); it needs a publicly reachable endpoint, and Daytrip turns webhooks on after the partner sends the URL and secret. Do not choose for the implementer and do not implement either without their confirmation. If they choose push, still implement the pull calls: each webhook is sent once and never retried, so the endpoints remain the source of truth.
 
-Deliver, at minimum: a typed client with one method per endpoint, the error mapping of section 7, the booking recovery procedure, and tests for the cases in section 9.
+Deliver, at minimum: a typed client with one method per endpoint, the error mapping of section 7, the booking recovery procedure, the webhook receiver of section 5 if the implementer chose push (rule 13), and tests for the cases in section 9.
 
 ---
 
@@ -479,7 +479,7 @@ Some places cannot be reached by car or have a fixed meeting point (old towns, p
 
 ### Webhooks
 
-Only if the partner has webhooks turned on. The partner sends partners@daytrip.com an HTTPS URL and a secret per environment; Daytrip turns them on.
+Only if the implementer chose push (rule 13). The partner sends partners@daytrip.com an HTTPS URL and a secret per environment; Daytrip turns them on.
 
 - The receiver is one HTTPS endpoint for every event type. Reject a request whose `x-api-key` header is not the configured secret (compare in constant time). The secret is printable ASCII without spaces, at most 512 characters; keep it in configuration, per environment.
 - Answer any `2xx` within 5 seconds, before doing any work: store the event, answer, then process it. Daytrip ignores the response body and does not follow redirects.
