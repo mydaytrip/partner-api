@@ -304,12 +304,12 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 
 ### Error status codes
 
-| Status code | Description                                                       |
-| ----------- | ----------------------------------------------------------------- |
-| 400         | Invalid request - missing required fields or invalid data format. |
-| 401         | API key missing or invalid.                                       |
-| 404         | Option not found or expired.                                      |
-| 409         | Option no longer available or already booked.                     |
+| Status code | Description                                                                                                                                                                                                                                                                       |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 400         | Invalid request - missing required fields or invalid data format.                                                                                                                                                                                                                 |
+| 401         | API key missing or invalid.                                                                                                                                                                                                                                                       |
+| 404         | Option not found or expired.                                                                                                                                                                                                                                                      |
+| 409         | Trip option already booked: the option already has a booking, or another book request for it is in progress. The response body carries no booking id: a retry with the same `optionId` after a timeout returns this 409, not the booking the first call made. |
 
 ## Hourly Ride Details
 
