@@ -450,7 +450,7 @@ Some places cannot be reached by car or have a fixed meeting point (old towns, p
 - `status` is `"Confirmed"` or `"Cancelled"`. Nothing else.
 - `departureTimeUtc` is the current departure and can change if the customer arranges a change with Daytrip support. Refresh details before you show or send trip information, for example the day before departure.
 - `trip` describes the option as it was booked. Do not use `trip.possibleStops` of a booking to offer changes.
-- Lookup by `externalId` returns the most recent booking with that id and answers 403 if that booking is not yours. Use ids that cannot collide with anything else, for example a UUID or `<your-company>-<your-booking-id>`, and never reuse one for a second booking.
+- Lookup by `externalId` searches only your own bookings: it returns your most recent booking with that id, and 404 when none of your bookings has it, even if another partner used the same id. Use ids that cannot collide with anything else, for example a UUID or `<your-company>-<your-booking-id>`, and never reuse one for a second booking.
 
 ### Update
 
@@ -598,7 +598,7 @@ For book, the actions in this table apply to a first attempt. After an attempt w
 | book | 409 | `Trip option already booked` | This option has a booking. Use the recovery procedure. |
 | book | 409 | `Price changed, please make a new search` | The price moved since the search. Search again and ask the customer to confirm the new price. |
 | details, drivers, tracking, update, cancel | 404 | `Booking not found` | Wrong id or wrong environment. |
-| details, drivers, tracking, update, cancel | 403 | `Forbidden` | The booking belongs to another API key. |
+| details by `bookingId`, drivers, tracking, update, cancel | 403 | `Forbidden` | The booking belongs to another API key. A lookup by `externalId` answers 404 instead. |
 | update | 400 | `Nothing to update` | No field with a non-empty value besides `bookingId`. |
 | update, cancel | 403 | `Departure too soon` | Less than 24 hours to departure. Direct the customer to Daytrip support. |
 | update, cancel | 409 | `Booking already cancelled` | For cancel, treat as success. For update, refresh details. |

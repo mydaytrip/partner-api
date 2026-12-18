@@ -15,7 +15,7 @@ This flow is ideal when a user wants to explore available day trips starting fro
 1.  Call [/partners/v1/daytrips/country/{countryIsoCode}](#browse-locations) to discover all available departure locations within a country.
 2.  Present the locations to the user. Once a location is chosen, call [/partners/v1/daytrips/location/{locationId}](#day-trips-by-location) to fetch all available day trip packages from that city.
 3.  After the user selects a day trip, call [/partners/v1/daytrips/book](#book-day-trip) with the `dayTripId` and passenger details to create a booking.
-4.  `optional` - Use [/partners/v1/daytrips/details/{bookingId}](#get-booking-details) to retrieve the complete booking information at any time.
+4.  `optional` - Use [/partners/v1/daytrips/details/{bookingId}](#get-booking-details) to retrieve the complete booking information at any time, or [/partners/v1/daytrips/external/details/{externalId}](#get-booking-details-by-external-id) to find it by the `externalId` you sent to /book.
 5.  `optional` - If changes are needed, use [/partners/v1/daytrips/update](#update-booking) to modify booking details like passenger count or pickup time.
 6.  `optional` - If the trip needs to be cancelled, call [/partners/v1/daytrips/cancel](#cancel-booking).
 
@@ -25,7 +25,7 @@ This flow is best for users who want to find day trips starting near their curre
 
 1.  Call [/partners/v1/daytrips/search](#search-day-trips) using the user's latitude and longitude. The API automatically finds the nearest departure location and returns all associated day trips.
 2.  After the user selects a day trip, call [/partners/v1/daytrips/book](#book-day-trip) with the `dayTripId` and passenger details.
-3.  `optional` - Manage the booking using the [/details](#get-booking-details), [/update](#update-booking), and [/cancel](#cancel-booking) endpoints as described above.
+3.  `optional` - Manage the booking using the [/details](#get-booking-details), [/external/details](#get-booking-details-by-external-id), [/update](#update-booking), and [/cancel](#cancel-booking) endpoints as described above.
 
 ## Browse Locations
 
@@ -406,7 +406,13 @@ curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrip
 
 This endpoint creates a new booking for a selected day trip product. The minimum time to departure is 36 hours.
 
-> To book a day trip for 3 adults and 1 child:
+`passengers.adults` counts every adult on the trip, the lead passenger included: the person in `leadPassenger` is one of the `adults`. The example below books the lead passenger, two more adults and one child, so it sends `adults: 3` and the booking has a `passengersCount` of 4.
+
+<aside class="warning">
+Each successful call to this endpoint creates a new booking, and a repeated call is not recognised as a duplicate. If a book call times out or fails without a response, a booking may already exist, and sending the call again books the trip a second time. Send a unique <code>externalId</code> with every book call. After a timeout or a failure without a response, look the booking up with <a href="#get-booking-details-by-external-id">/external/details/{externalId}</a> before you send the call again. A 200 means the booking exists. A 404 means no booking with that <code>externalId</code> exists yet: the first call may still be running.
+</aside>
+
+> To book a day trip for 3 adults (the lead passenger and two more adults) and 1 child:
 
 ```bash
 curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrips/book" \
@@ -431,7 +437,8 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
       "lon": 14.25,
       "address": "Havel airport, Terminal 2",
       "note": "Taxi Parking 2"
-    }
+    },
+    "externalId": "acme-day-trip-1027"
   }'
 ```
 
@@ -441,6 +448,7 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 {
     "bookingId": "123e4567-e89b-12d3-a456-426614174000",
     "bookingReference": "CB1027",
+    "externalId": "acme-day-trip-1027",
     "departureTimeLocal": 1747727049,
     "originTimezone": "Europe/Prague",
     "pickupLocation": {
@@ -458,7 +466,7 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
         "travelTimeMinutes": 268
     },
     "pricing": {
-        "currency": "EUR",
+        "currency": "eur",
         "perPassengerPrice": 83,
         "passengersCount": 4,
         "totalPrice": 332
@@ -484,9 +492,10 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 | ------------------ | ------- | --------------------------------------------------------------------------------------- |
 | dayTripId          | UUID    | **Required.** The ID of the day trip to book.                                           |
 | departureTimeLocal | integer | **Required.** UNIX timestamp of local departure.                                        |
-| passengers         | object  | **Required.** Passenger details. See [PassengerDetails](#passengerdetails).             |
-| leadPassenger      | object  | **Required.** Contact info for the lead passenger. See [LeadPassenger](#leadpassenger). |
+| passengers         | object  | **Required.** Passenger details. `adults` includes the lead passenger. See [PassengerDetails](#passengerdetails). |
+| leadPassenger      | object  | **Required.** Contact info for the lead passenger, who is counted in `passengers.adults`. See [LeadPassenger](#leadpassenger). |
 | pickupLocation     | object  | **Required.** Details of the pickup location. See [PickupLocation](#pickuplocation).    |
+| externalId         | string  | Your own reference for the booking, at most 255 characters. Use a value that is unique for each booking: you can find the booking by it with [/external/details/{externalId}](#get-booking-details-by-external-id). |
 
 ### Response Body
 
@@ -494,34 +503,36 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 | ------------------ | ------- | ------------------------------------------------------------------------------------------------ |
 | bookingId          | UUID    | The unique identifier for the newly created booking.                                             |
 | bookingReference   | string  | A human-readable reference for the booking.                                                      |
+| externalId         | string  | The `externalId` you sent to [/book](#book-day-trip), or `null` if you sent none.                |
 | departureTimeLocal | integer | The departure time as a UNIX timestamp in the local timezone of the origin.                      |
 | originTimezone     | string  | The IANA timezone name of the origin.                                                            |
 | pickupLocation     | object  | The details of the pickup location. See [DayTripPickupLocation](#pickuplocation) for details.    |
 | dayTrip            | object  | The details of the booked day trip. See [DayTrip](#daytrip) for details.                         |
-| pricing            | object  | The pricing details for the booking. See [DayTripPrice](#price) for details.                     |
+| pricing            | object  | The pricing details for the booking. See [DayTripBookingPrice](#daytripbookingprice) for details. |
 | vehicles           | array   | An array of vehicles assigned to the booking. See [DayTripVehicle](#daytripvehicle) for details. |
 
 ### Error Status Codes
 
 | Status Code | Description                                  |
 | ----------- | -------------------------------------------- |
-| 400         | Missing or invalid data in the request body. |
-| 404         | `dayTripId` not found or is not bookable.    |
-| 500         | Unexpected failure from a downstream system. |
+| 400         | Missing or invalid data in the request body, for example `adults` outside 1–99, more than 99 `children`, or an `externalId` that is not a string or is longer than 255 characters. The lead passenger is not over 18. The departure is in the past or less than 36 hours from now. No offers available for the selected day trip. |
+| 403         | Your API key is not allowed to create bookings.                                                                                                                                                                                                  |
+| 404         | Day trip not found: `dayTripId` does not exist or the day trip is no longer offered.                                                                                                                                                             |
+| 500         | Unexpected failure from a downstream system.                                                                                                                                                                                                     |
 
 ## Cancel Booking
 
-This endpoint cancels an existing day trip booking, if permitted by cancellation rules.
+This endpoint cancels an existing day trip booking. A cancellation close to departure is not refused: it is charged as described below.
 If cancellation is in less than 24 hours before the departure time, the full amount is charged; otherwise, it's 0.
 
-> To cancel a booking with reference "CB1027":
+> To cancel a booking:
 
 ```bash
 curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrips/cancel" \
   -H "Content-Type: application/json" \
   -H "x-api-key: your_api_key" \
   -d '{
-    "bookingId": "CB1027"
+    "bookingId": "123e4567-e89b-12d3-a456-426614174000"
   }'
 ```
 
@@ -529,10 +540,10 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 
 ```json
 {
-    "bookingId": "CB1027",
-    "cancelledAt": "2025-05-18T10:25:00Z",
-    "penalty": 199,
-    "currency":"EUR"
+    "bookingId": "123e4567-e89b-12d3-a456-426614174000",
+    "canceledAt": 1747563900.123,
+    "penalty": 0,
+    "currency": 0
 }
 ```
 
@@ -542,27 +553,28 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 
 ### Request Body Parameters
 
-| Property  | Type   | Description                             |
-| --------- | ------ | --------------------------------------- |
-| bookingId | string | **Required.** The booking ID to cancel. |
+| Property  | Type   | Description                                                                         |
+| --------- | ------ | ----------------------------------------------------------------------------------- |
+| bookingId | string | **Required.** The `bookingId` returned by [/book](#book-day-trip), not the `bookingReference`. |
 
 ### Response Body
 
-| Property    | Type   | Description                                               |
-| ----------- | ------ | --------------------------------------------------------- |
-| bookingId   | string | The ID of the booking that was cancelled.                 |
-| cancelledAt | string | The timestamp of when the booking was cancelled.          |
-| penalty | number | The amount that should be payed in case of cancellation: the full price, if cancelled in less that 24 hours before departure; otherwise 0. |
-| currency | string | The currency of the penalty amount.                          |
+| Property   | Type   | Description                                                                                                                                 |
+| ---------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| bookingId  | string | The ID of the booking that was cancelled.                                                                                                   |
+| canceledAt | number | When the booking was cancelled, as a UNIX timestamp in seconds. It can have a fractional part.                                              |
+| penalty    | number | The amount that should be payed in case of cancellation: the full price, if cancelled in less that 24 hours before departure; otherwise 0. |
+| currency   | number | The currency of the penalty amount, as the numeric currency code used by the catalogue endpoints. See [DayTripPrice](#daytripprice).        |
 
 ### Error Status Codes
 
-| Status Code | Description                                                 |
-| ----------- | ----------------------------------------------------------- |
-| 400         | Invalid booking ID format.                                  |
-| 403         | Cancellation is not allowed (e.g., too close to departure). |
-| 404         | Booking not found.                                          |
-| 500         | Unexpected internal failure.                                |
+| Status Code | Description                                                                         |
+| ----------- | ----------------------------------------------------------------------------------- |
+| 400         | `bookingId` is missing or not a string.                                             |
+| 403         | The booking was made by another partner.                                            |
+| 404         | Booking not found.                                                                  |
+| 409         | The booking is already cancelled (message: "Cannot update a canceled order").       |
+| 500         | Unexpected internal failure.                                                        |
 
 ## Get Booking Details
 
@@ -581,6 +593,7 @@ curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrip
 {
     "bookingId": "123e4567-e89b-12d3-a456-426614174000",
     "bookingReference": "CB1027",
+    "externalId": "acme-day-trip-1027",
     "departureTimeLocal": 1747727049,
     "originTimezone": "Europe/Prague",
     "pickupLocation": {
@@ -598,7 +611,7 @@ curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrip
         "travelTimeMinutes": 268
     },
     "pricing": {
-        "currency": "EUR",
+        "currency": "eur",
         "perPassengerPrice": 83,
         "passengersCount": 4,
         "totalPrice": 332
@@ -630,25 +643,102 @@ curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrip
 | ------------------ | ------- | ------------------------------------------------------------------------------------------------ |
 | bookingId          | UUID    | The unique identifier for the booking.                                                           |
 | bookingReference   | string  | A human-readable reference for the booking.                                                      |
+| externalId         | string  | The `externalId` you sent to [/book](#book-day-trip), or `null` if you sent none.                |
 | departureTimeLocal | integer | The departure time as a UNIX timestamp in the local timezone of the origin.                      |
 | originTimezone     | string  | The IANA timezone name of the origin.                                                            |
 | pickupLocation     | object  | The details of the pickup location. See [DayTripPickupLocation](#pickuplocation) for details.    |
 | dayTrip            | object  | The details of the booked day trip. See [DayTrip](#daytrip) for details.                         |
-| pricing            | object  | The pricing details for the booking. See [DayTripPrice](#price) for details.                     |
+| pricing            | object  | The pricing details for the booking. See [DayTripBookingPrice](#daytripbookingprice) for details. |
 | vehicles           | array   | An array of vehicles assigned to the booking. See [DayTripVehicle](#daytripvehicle) for details. |
 
 ### Error Status Codes
 
-| Status Code | Description                       |
-| ----------- | --------------------------------- |
-| 400         | Malformed or missing `bookingId`. |
-| 404         | Booking not found.                |
+| Status Code | Description                              |
+| ----------- | ---------------------------------------- |
+| 403         | The booking was made by another partner. |
+| 404         | Booking not found.                       |
+
+## Get Booking Details by External ID
+
+This endpoint retrieves a booking by the `externalId` you sent to [/book](#book-day-trip), and returns the same details as [/details/{bookingId}](#get-booking-details). It searches only your own day trip bookings. If several of them have the same `externalId`, the most recently created one is returned.
+
+URL-encode the `externalId` when you put it in the path. The Trip API endpoint [/trip/external/details](#trip-details) does not return day trip bookings.
+
+> To get details for the booking with your `externalId`:
+
+```bash
+curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrips/external/details/acme-day-trip-1027" \
+  -H "x-api-key: your_api_key"
+```
+
+> The above call returns the same body as [/details/{bookingId}](#get-booking-details):
+
+```json
+{
+    "bookingId": "123e4567-e89b-12d3-a456-426614174000",
+    "bookingReference": "CB1027",
+    "externalId": "acme-day-trip-1027",
+    "departureTimeLocal": 1747727049,
+    "originTimezone": "Europe/Prague",
+    "pickupLocation": {
+        "lat": 50.1,
+        "lon": 14.25,
+        "address": "Havel airport, Terminal 2",
+        "note": "Taxi Parking 2"
+    },
+    "dayTrip": {
+        "id": "ffa696fe-4f83-4554-80e7-f217c7a55502",
+        "name": "Berlin to Dresden: Private day trip",
+        "description": "Travel from Berlin to this captivating city on the Elbe...",
+        "sightseeingDescription": "Explore the Old Town, Frauenkirche, and more...",
+        "distanceKm": 334,
+        "travelTimeMinutes": 268
+    },
+    "pricing": {
+        "currency": "eur",
+        "perPassengerPrice": 83,
+        "passengersCount": 4,
+        "totalPrice": 332
+    },
+    "vehicles": [
+        {
+            "type": "Sedan",
+            "description": "Sedan comparable to a Volkswagen Passat, up to 3 passengers with luggage.",
+            "modelDescription": "VW Passat or similar",
+            "image": "https://daytrip.imgix.net/site/sedan.png"
+        }
+    ]
+}
+```
+
+### Endpoint Details
+
+`GET /partners/v1/daytrips/external/details/{externalId}`
+
+### URL Parameters
+
+| Parameter  | Type   | Description                                                            |
+| ---------- | ------ | ---------------------------------------------------------------------- |
+| externalId | string | **Required.** The `externalId` you sent to [/book](#book-day-trip), URL-encoded. |
+
+### Response Body
+
+The same as the response of [/details/{bookingId}](#get-booking-details). See [DayTripBooking](#daytripbooking).
+
+### Error Status Codes
+
+| Status Code | Description                                                                                                                                                                   |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 401         | API key missing or invalid.                                                                                                                                                   |
+| 404         | Booking not found: none of your day trip bookings has this `externalId`. This includes an `externalId` you used only for a Trip API or hourly ride booking, and one that only another partner used. |
 
 ---
 
 ## Update Booking
 
-This endpoint modifies an existing booking, allowing changes to pickup time, location, and passenger count. The current cutoff for updates is 24 hours before the trip departure time.
+This endpoint modifies an existing booking, allowing changes to pickup time, location, and passenger count. Updates are accepted until 36 hours before departure: the current departure time, or the new one when you send `departureTimeLocal`.
+
+`passengers` replaces the whole passenger list of the booking, so send every passenger, not only the change. As in [/book](#book-day-trip), `adults` includes the lead passenger; the lead passenger's contact details stay as they were booked. The example below changes the booking to the lead passenger and one more adult, so it sends `adults: 2` and the response has a `passengersCount` of 2.
 
 > To update the passenger count and pickup location for a booking:
 
@@ -676,13 +766,14 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 {
     "bookingId": "123e4567-e89b-12d3-a456-426614174000",
     "bookingReference": "CB1027",
+    "externalId": "acme-day-trip-1027",
     "departureTimeLocal": 1747727049,
     "originTimezone": "Europe/Prague",
     "pickupLocation": {
-        "lat": 50.1,
-        "lon": 14.25,
+        "lat": 50.101,
+        "lon": 14.252,
         "address": "Havel airport, Terminal 2",
-        "note": "Taxi Parking 2"
+        "note": "New pickup point note"
     },
     "dayTrip": {
         "id": "ffa696fe-4f83-4554-80e7-f217c7a55502",
@@ -693,9 +784,9 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
         "travelTimeMinutes": 268
     },
     "pricing": {
-        "currency": "EUR",
+        "currency": "eur",
         "perPassengerPrice": 83,
-        "passengersCount": 4,
+        "passengersCount": 2,
         "totalPrice": 332
     },
     "vehicles": [
@@ -721,7 +812,7 @@ All fields are optional except for `bookingId`. Only include the fields you wish
 | ------------------ | ------- | ------------------------------------------------------------------------- |
 | bookingId          | UUID    | **Required.** The ID of the booking to update.                            |
 | departureTimeLocal | integer | A new UNIX timestamp for local departure time.                            |
-| passengers         | object  | A new passenger configuration. See [PassengerDetails](#passengerdetails). |
+| passengers         | object  | The complete new passenger list; it replaces the booked one. `adults` includes the lead passenger. See [PassengerDetails](#passengerdetails). |
 | pickupLocation     | object  | A new pickup location object. See [PickupLocation](#pickuplocation).      |
 
 ### Response Body
@@ -730,21 +821,23 @@ All fields are optional except for `bookingId`. Only include the fields you wish
 | ------------------ | ------- | ------------------------------------------------------------------------------------------------ |
 | bookingId          | UUID    | The unique identifier for the updated booking.                                                   |
 | bookingReference   | string  | A human-readable reference for the booking.                                                      |
+| externalId         | string  | The `externalId` you sent to [/book](#book-day-trip), or `null` if you sent none.                |
 | departureTimeLocal | integer | The updated departure time as a UNIX timestamp in the local timezone of the origin.              |
 | originTimezone     | string  | The IANA timezone name of the origin.                                                            |
 | pickupLocation     | object  | The updated details of the pickup location. See [PickupLocation](#pickuplocation) for details.   |
 | dayTrip            | object  | The details of the booked day trip. See [DayTrip](#daytrip) for details.                         |
-| pricing            | object  | The updated pricing details for the booking. See [DayTripPrice](#daytripprice) for details.      |
+| pricing            | object  | The pricing details for the booking. See [DayTripBookingPrice](#daytripbookingprice) for details. |
 | vehicles           | array   | An array of vehicles assigned to the booking. See [DayTripVehicle](#daytripvehicle) for details. |
 
 ### Error Status Codes
 
-| Status Code | Description                                                              |
-| ----------- | ------------------------------------------------------------------------ |
-| 400         | Malformed or incomplete request.                                         |
-| 404         | Booking ID does not exist.                                               |
-| 422         | Update not allowed due to business rules (e.g., too close to departure). |
-| 500         | Internal service or pricing failure.                                     |
+| Status Code | Description                                                                                                       |
+| ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| 400         | Malformed or incomplete request, for example `adults` outside 1–99 or more than 99 `children`. More passengers than the booked vehicles take. |
+| 403         | Departure too soon: the departure is less than 36 hours away. Or the booking was made by another partner.        |
+| 404         | Booking not found.                                                                                                |
+| 409         | Cannot update a canceled order: the booking is cancelled.                                                         |
+| 500         | Internal service or pricing failure.                                                                              |
 
 ## Day Trips API Data Types
 
@@ -754,11 +847,12 @@ All fields are optional except for `bookingId`. Only include the fields you wish
 | ------------------ | ------- | ------------------------------------------------------------------------------------ |
 | bookingId          | UUID    | The unique identifier for the booking.                                               |
 | bookingReference   | string  | A human-readable reference for the booking.                                          |
+| externalId         | string  | The `externalId` you sent to [/book](#book-day-trip), or `null` if you sent none.    |
 | departureTimeLocal | integer | The departure time as a UNIX timestamp in the local timezone of the origin.          |
 | originTimezone     | string  | The IANA timezone name of the origin.                                                |
 | pickupLocation     | object  | The details of the pickup location. See [PickupLocation](#pickuplocation).           |
 | dayTrip            | object  | The details of the day trip. See [Day trip](#daytrip).                               |
-| pricing            | object  | The pricing details for the booking. See [Price](#price).                            |
+| pricing            | object  | The pricing details for the booking. See [DayTripBookingPrice](#daytripbookingprice). |
 | vehicles           | array   | An array of vehicles assigned to the booking. See [DayTripVehicle](#daytripvehicle). |
 
 ### DayTripLocation
@@ -788,7 +882,7 @@ All fields are optional except for `bookingId`. Only include the fields you wish
 | sightseeingDescription | string  | A description of the sightseeing opportunities on the day trip.                    |
 | images                 | array   | An array of URLs for images of the day trip.                                       |
 | totalTripTimeMinutes   | integer | The total duration of the day trip in minutes.                                     |
-| price                  | object  | The pricing details for the day trip. See [Price](#price).                         |
+| price                  | object  | The pricing details for the day trip. See [DayTripPrice](#daytripprice).           |
 | itineraryItems         | array   | An array of itinerary items for the day trip. See [ItineraryItem](#itineraryitem). |
 
 ### ItineraryItem
@@ -799,22 +893,33 @@ All fields are optional except for `bookingId`. Only include the fields you wish
 | type     | string  | The type of the itinerary item. Can be `edgeLocation` or `location`.  |
 | location | object  | The location of the itinerary item. See [Location](#daytriplocation). |
 
-### Price
+### DayTripPrice
 
-| Property          | Type    | Description                                                 |
-| ----------------- | ------- | ----------------------------------------------------------- |
-| currency          | string  | The currency of the price.                                  |
-| perPassengerPrice | float   | The price per passenger.                                    |
-| minPassengerCount | integer | The minimum number of passengers required for the day trip. |
-| passengersCount   | integer | The number of passengers for the booking.                   |
-| totalPrice        | float   | The total price for the booking.                            |
+The price of a day trip in the [/location](#day-trips-by-location) and [/search](#search-day-trips) responses.
+
+| Property          | Type    | Description                                                                                                                                       |
+| ----------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| currency          | integer | The currency of the price, as a number: `0` EUR, `1` USD, `2` AUD, `3` CAD, `4` GBP, `5` NZD, `6` CZK, `7` MXN.                                    |
+| perPassengerPrice | float   | The price per passenger.                                                                                                                          |
+| minPassengerCount | integer | The minimum number of passengers required for the day trip.                                                                                       |
+
+### DayTripBookingPrice
+
+The price of a booking in the [/book](#book-day-trip), [/update](#update-booking) and [/details](#get-booking-details) responses.
+
+| Property          | Type    | Description                                                                                                   |
+| ----------------- | ------- | ------------------------------------------------------------------------------------------------------------- |
+| currency          | string  | The currency of the price, as a lowercase [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html) code: `eur`, `usd`, `aud`, `cad`, `gbp`, `nzd`, `czk` or `mxn`. |
+| perPassengerPrice | float   | The price per passenger.                                                                                      |
+| passengersCount   | integer | The number of passengers on the booking: the lead passenger, the other adults and the children.               |
+| totalPrice        | float   | The total price for the booking.                                                                              |
 
 ### PassengerDetails
 
 | Property               | Type    | Description                                              |
 | ---------------------- | ------- | -------------------------------------------------------- |
-| adults                 | integer | The number of adult passengers.                          |
-| children               | array   | An array of child passengers.                            |
+| adults                 | integer | 1–99. Every adult on the trip, including the lead passenger (`leadPassenger` is one of the `adults`). A trip for the lead plus two more adults is `adults: 3`. |
+| children               | array   | An array of 0–99 child passengers.                       |
 | children.age           | integer | The age of the child passenger.                          |
 | children.childSeatType | string  | The type of child seat required for the child passenger. |
 

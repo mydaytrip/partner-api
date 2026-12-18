@@ -66,9 +66,9 @@
             <p>If you build your integration with an AI coding agent, see <a href="#ai-coding-agents">AI Coding Agents</a>.</p>
             <h2 id="contacts">Contacts</h2>
             <h3 id="onboarding">Onboarding</h3>
-            <p>If you want to integrate with our API, contact us at <a href="mailto:&#112;&#97;&#x72;&#116;&#x6e;&#101;&#x72;&#115;&#64;&#x64;&#x61;&#121;&#116;&#114;&#105;&#x70;&#46;&#99;&#111;&#109;">&#112;&#97;&#x72;&#116;&#x6e;&#101;&#x72;&#115;&#64;&#x64;&#x61;&#121;&#116;&#114;&#105;&#x70;&#46;&#99;&#111;&#109;</a> to get a partner account and an API key.</p>
+            <p>If you want to integrate with our API, contact us at <a href="mailto:&#x70;&#97;&#x72;&#x74;&#110;&#x65;&#114;&#x73;&#64;&#100;&#97;&#121;&#116;&#x72;&#x69;&#112;&#46;&#99;&#111;&#x6d;">&#x70;&#97;&#x72;&#x74;&#110;&#x65;&#114;&#x73;&#64;&#100;&#97;&#121;&#116;&#x72;&#x69;&#112;&#46;&#99;&#111;&#x6d;</a> to get a partner account and an API key.</p>
             <h3 id="customer-support-emergency">Customer support emergency</h3>
-            <p>To solve problems with bookings created via the API you can contact <a href="mailto:&#x64;&#x61;&#x79;&#x74;&#x72;&#105;&#x70;&#x40;&#x64;&#x61;&#121;&#116;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#109;">&#x64;&#x61;&#x79;&#x74;&#x72;&#105;&#x70;&#x40;&#x64;&#x61;&#121;&#116;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#109;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a> or <a href="tel:+16282019501">+1 628 201 9501</a>.</p>
+            <p>To solve problems with bookings created via the API you can contact <a href="mailto:&#x64;&#97;&#121;&#116;&#x72;&#105;&#x70;&#64;&#x64;&#97;&#x79;&#x74;&#x72;&#x69;&#x70;&#46;&#99;&#111;&#x6d;">&#x64;&#97;&#121;&#116;&#x72;&#105;&#x70;&#64;&#x64;&#97;&#x79;&#x74;&#x72;&#x69;&#x70;&#46;&#99;&#111;&#x6d;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a> or <a href="tel:+16282019501">+1 628 201 9501</a>.</p>
             <h1 id="ai-coding-agents">AI Coding Agents</h1>
             <p>If you build your integration with an AI coding agent such as Claude Code, give the agent the guide below instead of this reference. The guide is written for agents: it is one Markdown file, it needs no other page, and it states the rules that integrations most often get wrong.</p>
             <h2 id="trip-api-integration-guide">Trip API integration guide</h2>
@@ -243,7 +243,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <li><code>optional</code> - call <a href="#trip-details">/details</a> endpoint to get trip and booking details</li>
                <li>call <a href="#trip-update">/update</a> endpoint to update the booking details</li>
             </ol>
-            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#x64;&#97;&#x79;&#x74;&#x72;&#x69;&#x70;&#64;&#100;&#x61;&#x79;&#116;&#x72;&#x69;&#x70;&#x2e;&#99;&#111;&#109;">&#x64;&#97;&#x79;&#x74;&#x72;&#x69;&#x70;&#64;&#100;&#x61;&#x79;&#116;&#x72;&#x69;&#x70;&#x2e;&#99;&#111;&#109;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
+            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#100;&#97;&#x79;&#116;&#x72;&#x69;&#x70;&#x40;&#x64;&#97;&#x79;&#x74;&#x72;&#105;&#x70;&#46;&#99;&#x6f;&#109;">&#100;&#97;&#x79;&#116;&#x72;&#x69;&#x70;&#x40;&#x64;&#97;&#x79;&#x74;&#x72;&#105;&#x70;&#46;&#99;&#x6f;&#109;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
             <h2 id="trip-search">Trip Search</h2>
             <p>This endpoint returns all available trip options based on the specified origin, destination, departure time, and passenger count. The origin and destination can be provided either as geographic coordinates or as IATA airport codes. Geographic coordinates should be specified as latitude and longitude in decimal degrees format, for example: <code>39.753657</code>, <code>-117.610215</code>. The departure time must be supplied as a UNIX epoch timestamp in seconds (e.g., 1679463169).</p>
             <p>The examples use the departure time <code>1826353800</code> (2027-11-16T08:30:00Z). When you try them, use a departure time in the future: a search for a departure in the past or too close to now returns an empty list of options.</p>
@@ -2302,7 +2302,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <p><code>POST /partners/v3/trip/update</code></p>
             <h3 id="request-body-3">Request body</h3>
             <p>All properties except <code>bookingId</code> are optional, but the request must contain at least one of them with a non-empty value, otherwise it is rejected with the 400 HTTP status code. When a property is not included in the request it won&#39;t be updated and it will keep it&#39;s previous value. If you want to remove a property value like <code>customerNote</code> then send an empty string <code>&quot;&quot;</code> as the value, together with at least one other property that has a value (for example the unchanged <code>passengerDetails</code>). <code>flightNumber</code> can be changed but not removed. If you want to make changes to any passenger you need to provide full <code>passengerDetails</code> array - it&#39;s not possible to send only details of the passenger you want to update.</p>
-            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#x64;&#x61;&#121;&#116;&#x72;&#x69;&#112;&#64;&#100;&#x61;&#121;&#x74;&#114;&#105;&#112;&#46;&#x63;&#x6f;&#x6d;">&#x64;&#x61;&#121;&#116;&#x72;&#x69;&#112;&#64;&#100;&#x61;&#121;&#x74;&#114;&#105;&#112;&#46;&#x63;&#x6f;&#x6d;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
+            <p>Disclaimer: in the last 24 hours before the departure the <a href="#trip-update">/update</a> endpoint will no longer accept updates. For updates in the last 24 hours please contact our customer support at <a href="mailto:&#100;&#97;&#121;&#x74;&#x72;&#x69;&#x70;&#x40;&#x64;&#x61;&#121;&#116;&#114;&#105;&#112;&#x2e;&#x63;&#x6f;&#109;">&#100;&#97;&#121;&#x74;&#x72;&#x69;&#x70;&#x40;&#x64;&#x61;&#121;&#116;&#114;&#105;&#112;&#x2e;&#x63;&#x6f;&#109;</a> or call <a href="tel:+442033181119">+44 20 3318 1119</a>.</p>
             <table>
                <thead>
                   <tr>
@@ -2699,11 +2699,11 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <h3 id="turning-webhooks-on">Turning webhooks on</h3>
             <ol>
                <li>Build an endpoint as described in <a href="#your-endpoint">Your endpoint</a>.</li>
-               <li>Send <a href="mailto:&#112;&#x61;&#x72;&#116;&#x6e;&#101;&#114;&#115;&#64;&#100;&#x61;&#x79;&#116;&#114;&#105;&#x70;&#46;&#99;&#111;&#x6d;">&#112;&#x61;&#x72;&#116;&#x6e;&#101;&#114;&#115;&#64;&#100;&#x61;&#x79;&#116;&#114;&#105;&#x70;&#46;&#99;&#111;&#x6d;</a> the endpoint&#39;s URL and a secret key of your choice, for the sandbox first.</li>
+               <li>Send <a href="mailto:&#112;&#97;&#x72;&#x74;&#x6e;&#101;&#114;&#115;&#x40;&#x64;&#x61;&#x79;&#116;&#114;&#x69;&#112;&#x2e;&#99;&#111;&#109;">&#112;&#97;&#x72;&#x74;&#x6e;&#101;&#114;&#115;&#x40;&#x64;&#x61;&#x79;&#116;&#114;&#x69;&#112;&#x2e;&#99;&#111;&#109;</a> the endpoint&#39;s URL and a secret key of your choice, for the sandbox first.</li>
                <li>Daytrip turns webhooks on for your sandbox API key. Test them as described in <a href="#testing-webhooks-on-the-sandbox">Testing on the sandbox</a>.</li>
                <li>Send the production URL and a different secret key. Daytrip turns webhooks on in production.</li>
             </ol>
-            <p>The URL and the secret key are set per environment. To change either, or to turn webhooks off, write to <a href="mailto:&#x70;&#97;&#x72;&#116;&#110;&#101;&#114;&#x73;&#x40;&#100;&#97;&#x79;&#116;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#109;">&#x70;&#97;&#x72;&#116;&#110;&#101;&#114;&#x73;&#x40;&#100;&#97;&#x79;&#116;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#109;</a>.</p>
+            <p>The URL and the secret key are set per environment. To change either, or to turn webhooks off, write to <a href="mailto:&#x70;&#97;&#114;&#x74;&#110;&#101;&#x72;&#x73;&#x40;&#100;&#x61;&#121;&#116;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#109;">&#x70;&#97;&#114;&#x74;&#110;&#101;&#x72;&#x73;&#x40;&#100;&#x61;&#121;&#116;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#109;</a>.</p>
             <h3 id="your-endpoint">Your endpoint</h3>
             <blockquote>
                <p>Example request Daytrip sends to your endpoint:</p>
@@ -3064,9 +3064,9 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             </ul>
             <h3 id="testing-webhooks-on-the-sandbox">Testing webhooks on the sandbox</h3>
             <ol>
-               <li>Send <a href="mailto:&#112;&#97;&#x72;&#x74;&#x6e;&#101;&#x72;&#115;&#x40;&#100;&#x61;&#121;&#116;&#114;&#x69;&#x70;&#46;&#99;&#x6f;&#109;">&#112;&#97;&#x72;&#x74;&#x6e;&#101;&#x72;&#115;&#x40;&#100;&#x61;&#121;&#116;&#114;&#x69;&#x70;&#46;&#99;&#x6f;&#109;</a> your sandbox endpoint URL and secret key.</li>
+               <li>Send <a href="mailto:&#112;&#97;&#114;&#x74;&#x6e;&#101;&#114;&#115;&#x40;&#x64;&#97;&#121;&#x74;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#x6d;">&#112;&#97;&#114;&#x74;&#x6e;&#101;&#114;&#115;&#x40;&#x64;&#97;&#121;&#x74;&#114;&#x69;&#x70;&#x2e;&#99;&#111;&#x6d;</a> your sandbox endpoint URL and secret key.</li>
                <li>Check that your endpoint rejects a request without the right <code>x-api-key</code> and answers a valid one with a <code>2xx</code> status code within 5 seconds.</li>
-               <li>Make a booking on the sandbox and send its <code>bookingReference</code> to <a href="mailto:&#x70;&#97;&#114;&#116;&#110;&#101;&#114;&#115;&#64;&#100;&#x61;&#x79;&#116;&#x72;&#105;&#112;&#46;&#99;&#x6f;&#x6d;">&#x70;&#97;&#114;&#116;&#110;&#101;&#114;&#115;&#64;&#100;&#x61;&#x79;&#116;&#x72;&#105;&#112;&#46;&#99;&#x6f;&#x6d;</a>. Daytrip runs events for it with you: a driver assigned and changed, the statuses of a tracked trip with driver positions, a no-show and a cancellation.</li>
+               <li>Make a booking on the sandbox and send its <code>bookingReference</code> to <a href="mailto:&#x70;&#x61;&#114;&#x74;&#110;&#x65;&#x72;&#x73;&#64;&#x64;&#97;&#121;&#x74;&#x72;&#x69;&#112;&#x2e;&#x63;&#111;&#x6d;">&#x70;&#x61;&#114;&#x74;&#110;&#x65;&#x72;&#x73;&#64;&#x64;&#97;&#121;&#x74;&#x72;&#x69;&#112;&#x2e;&#x63;&#111;&#x6d;</a>. Daytrip runs events for it with you: a driver assigned and changed, the statuses of a tracked trip with driver positions, a no-show and a cancellation.</li>
                <li>Check that each event updates your booking, and that <a href="#trip-drivers">/drivers</a> and <a href="#trip-tracking">/tracking</a> show the same driver, matched by <code>driverId</code>.</li>
                <li>When the sandbox run works, send your production URL and secret key, and Daytrip turns webhooks on in production.</li>
             </ol>
@@ -3706,7 +3706,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <ol>
                <li>call <a href="#hourly-ride-search">/search</a> endpoint to get possible options</li>
                <li>call <a href="#hourly-ride-book">/book</a> endpoint to book the chosen option</li>
-               <li><code>optional</code> - call <a href="#hourly-ride-details">/details</a> endpoint to get hourly ride and booking details</li>
+               <li><code>optional</code> - call <a href="#hourly-ride-details">/details</a> endpoint to get hourly ride and booking details, or <a href="#hourly-ride-details-by-external-id">/external/details</a> to find the booking by the <code>externalId</code> you sent to /book</li>
             </ol>
             <h3 id="cancelling-an-hourly-ride">Cancelling an hourly ride</h3>
             <p>A flow to book an hourly ride, get details about it and then cancel it would look like this:</p>
@@ -3970,6 +3970,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;a1b2c3d4-e5f6-7890-abcd-ef1234567890&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;DTABC123&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;partner-booking-123&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;departureTimeUtc&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2022-12-05T18:00:00Z&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;originTimezone&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Europe/Prague&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;hourlyRide&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -4031,7 +4032,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>externalId</td>
                      <td>string</td>
-                     <td>Optional. Your internal booking reference ID for tracking purposes.</td>
+                     <td>Optional. Your own reference for the booking, at most 255 characters. Use a value that is unique for each booking: you can find the booking by it with <a href="#hourly-ride-details-by-external-id">/external/details/{externalId}</a>.</td>
                   </tr>
                </tbody>
             </table>
@@ -4055,6 +4056,11 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                      <td>bookingReference</td>
                      <td>string</td>
                      <td>Human-readable booking reference (e.g., &quot;DTABC123&quot;).</td>
+                  </tr>
+                  <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>The <code>externalId</code> you sent, or <code>null</code> if you sent none.</td>
                   </tr>
                   <tr>
                      <td>departureTimeUtc</td>
@@ -4084,7 +4090,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <tbody>
                   <tr>
                      <td>400</td>
-                     <td>Invalid request - missing required fields or invalid data format.</td>
+                     <td>Invalid request - missing required fields or invalid data format, for example an <code>externalId</code> longer than 255 characters.</td>
                   </tr>
                   <tr>
                      <td>401</td>
@@ -4096,7 +4102,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                   <tr>
                      <td>409</td>
-                     <td>Option no longer available or already booked.</td>
+                     <td>Trip option already booked: the option already has a booking, or another book request for it is in progress. The response body carries no booking id: a retry with the same <code>optionId</code> after a timeout returns this 409, not the booking the first call made. Instead of retrying, look the booking up by its <code>externalId</code> with <a href="#hourly-ride-details-by-external-id">/external/details/{externalId}</a>. A 404 there means no booking with that <code>externalId</code> exists yet: the first call may still be running, or it failed.</td>
                   </tr>
                </tbody>
             </table>
@@ -4211,7 +4217,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>externalId</td>
                      <td>string</td>
-                     <td>Optional. Your internal booking reference ID (if provided during book).</td>
+                     <td>The <code>externalId</code> you sent to <a href="#hourly-ride-book">/book</a>, or <code>null</code> if you sent none.</td>
                   </tr>
                   <tr>
                      <td>status</td>
@@ -4274,6 +4280,57 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
+            <h2 id="hourly-ride-details-by-external-id">Hourly Ride Details by External ID</h2>
+            <p>This endpoint retrieves a booking by the <code>externalId</code> you sent to <a href="#hourly-ride-book">/book</a>, and returns the same details as <a href="#hourly-ride-details">/details</a>. It searches only your own hourly ride bookings. If several of them have the same <code>externalId</code>, the most recently created one is returned.</p>
+            <p>URL-encode the <code>externalId</code> when you put it in the path.</p>
+            <blockquote>
+               <p>To get booking details by your <code>externalId</code>, use this call:</p>
+            </blockquote>
+            <pre class="highlight bash"><code>curl <span class="hljs-string">&quot;https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/hourly-rides/external/details/partner-booking-123&quot;</span> \
+  -H <span class="hljs-string">&quot;x-api-key: your_api_key&quot;</span></code></pre><pre class="highlight javascript"><code></code></pre><pre class="highlight python"><code></code></pre>
+            <blockquote>
+               <p>The above call returns the same JSON as <a href="#hourly-ride-details">/details</a>.</p>
+            </blockquote>
+            <h3 id="endpoint-details-3">Endpoint Details</h3>
+            <p><code>GET /partners/v1/hourly-rides/external/details/:externalId</code></p>
+            <h3 id="path-parameters-1">Path Parameters</h3>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Parameter</th>
+                     <th>Type</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>Required. The <code>externalId</code> you sent to <a href="#hourly-ride-book">/book</a>, URL-encoded.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <h3 id="response-body-3">Response body</h3>
+            <p>The same as the response of <a href="#hourly-ride-details">/details</a>.</p>
+            <h3 id="error-status-codes-3">Error status codes</h3>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Status code</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>401</td>
+                     <td>API key missing or invalid.</td>
+                  </tr>
+                  <tr>
+                     <td>404</td>
+                     <td>Booking not found: none of your hourly ride bookings has this <code>externalId</code>. This includes an <code>externalId</code> you used only for a Trip API or day trip booking, and one that only another partner used.</td>
+                  </tr>
+               </tbody>
+            </table>
             <h2 id="hourly-ride-cancel">Hourly Ride Cancel</h2>
             <p>This endpoint cancels an existing hourly ride booking. The refund amount depends on the cancellation policy and how far in advance the cancellation is made.</p>
             <blockquote>
@@ -4290,7 +4347,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
     <span class="hljs-attr">&quot;penalty&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span>
 <span class="hljs-punctuation">}</span></code></pre>
-            <h3 id="endpoint-details-3">Endpoint Details</h3>
+            <h3 id="endpoint-details-4">Endpoint Details</h3>
             <p><code>POST /partners/v1/hourly-rides/cancel</code></p>
             <h3 id="request-body-1">Request body</h3>
             <table>
@@ -4309,7 +4366,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
-            <h3 id="response-body-3">Response body</h3>
+            <h3 id="response-body-4">Response body</h3>
             <table>
                <thead>
                   <tr>
@@ -4331,7 +4388,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
-            <h3 id="error-status-codes-3">Error status codes</h3>
+            <h3 id="error-status-codes-4">Error status codes</h3>
             <table>
                <thead>
                   <tr>
@@ -4772,7 +4829,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <li>Call <a href="#browse-locations">/partners/v1/daytrips/country/{countryIsoCode}</a> to discover all available departure locations within a country.</li>
                <li>Present the locations to the user. Once a location is chosen, call <a href="#day-trips-by-location">/partners/v1/daytrips/location/{locationId}</a> to fetch all available day trip packages from that city.</li>
                <li>After the user selects a day trip, call <a href="#book-day-trip">/partners/v1/daytrips/book</a> with the <code>dayTripId</code> and passenger details to create a booking.</li>
-               <li><code>optional</code> - Use <a href="#get-booking-details">/partners/v1/daytrips/details/{bookingId}</a> to retrieve the complete booking information at any time.</li>
+               <li><code>optional</code> - Use <a href="#get-booking-details">/partners/v1/daytrips/details/{bookingId}</a> to retrieve the complete booking information at any time, or <a href="#get-booking-details-by-external-id">/partners/v1/daytrips/external/details/{externalId}</a> to find it by the <code>externalId</code> you sent to /book.</li>
                <li><code>optional</code> - If changes are needed, use <a href="#update-booking">/partners/v1/daytrips/update</a> to modify booking details like passenger count or pickup time.</li>
                <li><code>optional</code> - If the trip needs to be cancelled, call <a href="#cancel-booking">/partners/v1/daytrips/cancel</a>.</li>
             </ol>
@@ -4781,7 +4838,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <ol>
                <li>Call <a href="#search-day-trips">/partners/v1/daytrips/search</a> using the user&#39;s latitude and longitude. The API automatically finds the nearest departure location and returns all associated day trips.</li>
                <li>After the user selects a day trip, call <a href="#book-day-trip">/partners/v1/daytrips/book</a> with the <code>dayTripId</code> and passenger details.</li>
-               <li><code>optional</code> - Manage the booking using the <a href="#get-booking-details">/details</a>, <a href="#update-booking">/update</a>, and <a href="#cancel-booking">/cancel</a> endpoints as described above.</li>
+               <li><code>optional</code> - Manage the booking using the <a href="#get-booking-details">/details</a>, <a href="#get-booking-details-by-external-id">/external/details</a>, <a href="#update-booking">/update</a>, and <a href="#cancel-booking">/cancel</a> endpoints as described above.</li>
             </ol>
             <h2 id="browse-locations">Browse Locations</h2>
             <p>This endpoint returns a list of all available day trip departure locations within a specified country.</p>
@@ -5251,8 +5308,10 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             </table>
             <h2 id="book-day-trip">Book Day Trip</h2>
             <p>This endpoint creates a new booking for a selected day trip product. The minimum time to departure is 36 hours.</p>
+            <p><code>passengers.adults</code> counts every adult on the trip, the lead passenger included: the person in <code>leadPassenger</code> is one of the <code>adults</code>. The example below books the lead passenger, two more adults and one child, so it sends <code>adults: 3</code> and the booking has a <code>passengersCount</code> of 4.</p>
+            <aside class="warning"> Each successful call to this endpoint creates a new booking, and a repeated call is not recognised as a duplicate. If a book call times out or fails without a response, a booking may already exist, and sending the call again books the trip a second time. Send a unique <code>externalId</code> with every book call. After a timeout or a failure without a response, look the booking up with <a href="#get-booking-details-by-external-id">/external/details/{externalId}</a> before you send the call again. A 200 means the booking exists. A 404 means no booking with that <code>externalId</code> exists yet: the first call may still be running. </aside>
             <blockquote>
-               <p>To book a day trip for 3 adults and 1 child:</p>
+               <p>To book a day trip for 3 adults (the lead passenger and two more adults) and 1 child:</p>
             </blockquote>
             <pre class="highlight bash"><code>curl -X POST <span class="hljs-string">&quot;https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrips/book&quot;</span> \
   -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
@@ -5276,7 +5335,8 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
       &quot;lon&quot;: 14.25,
       &quot;address&quot;: &quot;Havel airport, Terminal 2&quot;,
       &quot;note&quot;: &quot;Taxi Parking 2&quot;
-    }
+    },
+    &quot;externalId&quot;: &quot;acme-day-trip-1027&quot;
   }&#x27;</span></code></pre>
             <blockquote>
                <p>The above call returns a booking confirmation:</p>
@@ -5284,6 +5344,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123e4567-e89b-12d3-a456-426614174000&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CB1027&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acme-day-trip-1027&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;departureTimeLocal&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1747727049</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;originTimezone&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Europe/Prague&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;pickupLocation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -5301,7 +5362,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
         <span class="hljs-attr">&quot;travelTimeMinutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">268</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;pricing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-        <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eur&quot;</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;perPassengerPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">83</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;passengersCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;totalPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">332</span>
@@ -5340,17 +5401,22 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>passengers</td>
                      <td>object</td>
-                     <td><strong>Required.</strong> Passenger details. See <a href="#passengerdetails">PassengerDetails</a>.</td>
+                     <td><strong>Required.</strong> Passenger details. <code>adults</code> includes the lead passenger. See <a href="#passengerdetails">PassengerDetails</a>.</td>
                   </tr>
                   <tr>
                      <td>leadPassenger</td>
                      <td>object</td>
-                     <td><strong>Required.</strong> Contact info for the lead passenger. See <a href="#leadpassenger">LeadPassenger</a>.</td>
+                     <td><strong>Required.</strong> Contact info for the lead passenger, who is counted in <code>passengers.adults</code>. See <a href="#leadpassenger">LeadPassenger</a>.</td>
                   </tr>
                   <tr>
                      <td>pickupLocation</td>
                      <td>object</td>
                      <td><strong>Required.</strong> Details of the pickup location. See <a href="#pickuplocation">PickupLocation</a>.</td>
+                  </tr>
+                  <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>Your own reference for the booking, at most 255 characters. Use a value that is unique for each booking: you can find the booking by it with <a href="#get-booking-details-by-external-id">/external/details/{externalId}</a>.</td>
                   </tr>
                </tbody>
             </table>
@@ -5375,6 +5441,11 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                      <td>A human-readable reference for the booking.</td>
                   </tr>
                   <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>The <code>externalId</code> you sent to <a href="#book-day-trip">/book</a>, or <code>null</code> if you sent none.</td>
+                  </tr>
+                  <tr>
                      <td>departureTimeLocal</td>
                      <td>integer</td>
                      <td>The departure time as a UNIX timestamp in the local timezone of the origin.</td>
@@ -5397,7 +5468,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>pricing</td>
                      <td>object</td>
-                     <td>The pricing details for the booking. See <a href="#price">DayTripPrice</a> for details.</td>
+                     <td>The pricing details for the booking. See <a href="#daytripbookingprice">DayTripBookingPrice</a> for details.</td>
                   </tr>
                   <tr>
                      <td>vehicles</td>
@@ -5417,11 +5488,15 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <tbody>
                   <tr>
                      <td>400</td>
-                     <td>Missing or invalid data in the request body.</td>
+                     <td>Missing or invalid data in the request body, for example <code>adults</code> outside 1–99, more than 99 <code>children</code>, or an <code>externalId</code> that is not a string or is longer than 255 characters. The lead passenger is not over 18. The departure is in the past or less than 36 hours from now. No offers available for the selected day trip.</td>
+                  </tr>
+                  <tr>
+                     <td>403</td>
+                     <td>Your API key is not allowed to create bookings.</td>
                   </tr>
                   <tr>
                      <td>404</td>
-                     <td><code>dayTripId</code> not found or is not bookable.</td>
+                     <td>Day trip not found: <code>dayTripId</code> does not exist or the day trip is no longer offered.</td>
                   </tr>
                   <tr>
                      <td>500</td>
@@ -5430,24 +5505,24 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                </tbody>
             </table>
             <h2 id="cancel-booking">Cancel Booking</h2>
-            <p>This endpoint cancels an existing day trip booking, if permitted by cancellation rules. If cancellation is in less than 24 hours before the departure time, the full amount is charged; otherwise, it&#39;s 0.</p>
+            <p>This endpoint cancels an existing day trip booking. A cancellation close to departure is not refused: it is charged as described below. If cancellation is in less than 24 hours before the departure time, the full amount is charged; otherwise, it&#39;s 0.</p>
             <blockquote>
-               <p>To cancel a booking with reference &quot;CB1027&quot;:</p>
+               <p>To cancel a booking:</p>
             </blockquote>
             <pre class="highlight bash"><code>curl -X POST <span class="hljs-string">&quot;https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrips/cancel&quot;</span> \
   -H <span class="hljs-string">&quot;Content-Type: application/json&quot;</span> \
   -H <span class="hljs-string">&quot;x-api-key: your_api_key&quot;</span> \
   -d <span class="hljs-string">&#x27;{
-    &quot;bookingId&quot;: &quot;CB1027&quot;
+    &quot;bookingId&quot;: &quot;123e4567-e89b-12d3-a456-426614174000&quot;
   }&#x27;</span></code></pre>
             <blockquote>
                <p>The above call returns a confirmation of the cancellation:</p>
             </blockquote>
             <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
-    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CB1027&quot;</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;cancelledAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-05-18T10:25:00Z&quot;</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;penalty&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">199</span><span class="hljs-punctuation">,</span>
-    <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span><span class="hljs-string">&quot;EUR&quot;</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123e4567-e89b-12d3-a456-426614174000&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;canceledAt&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1747563900.123</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;penalty&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">0</span>
 <span class="hljs-punctuation">}</span></code></pre>
             <h3 id="endpoint-details-4">Endpoint Details</h3>
             <p><code>POST /partners/v1/daytrips/cancel</code></p>
@@ -5464,7 +5539,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>bookingId</td>
                      <td>string</td>
-                     <td><strong>Required.</strong> The booking ID to cancel.</td>
+                     <td><strong>Required.</strong> The <code>bookingId</code> returned by <a href="#book-day-trip">/book</a>, not the <code>bookingReference</code>.</td>
                   </tr>
                </tbody>
             </table>
@@ -5484,9 +5559,9 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                      <td>The ID of the booking that was cancelled.</td>
                   </tr>
                   <tr>
-                     <td>cancelledAt</td>
-                     <td>string</td>
-                     <td>The timestamp of when the booking was cancelled.</td>
+                     <td>canceledAt</td>
+                     <td>number</td>
+                     <td>When the booking was cancelled, as a UNIX timestamp in seconds. It can have a fractional part.</td>
                   </tr>
                   <tr>
                      <td>penalty</td>
@@ -5495,8 +5570,8 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                   <tr>
                      <td>currency</td>
-                     <td>string</td>
-                     <td>The currency of the penalty amount.</td>
+                     <td>number</td>
+                     <td>The currency of the penalty amount, as the numeric currency code used by the catalogue endpoints. See <a href="#daytripprice">DayTripPrice</a>.</td>
                   </tr>
                </tbody>
             </table>
@@ -5511,15 +5586,19 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <tbody>
                   <tr>
                      <td>400</td>
-                     <td>Invalid booking ID format.</td>
+                     <td><code>bookingId</code> is missing or not a string.</td>
                   </tr>
                   <tr>
                      <td>403</td>
-                     <td>Cancellation is not allowed (e.g., too close to departure).</td>
+                     <td>The booking was made by another partner.</td>
                   </tr>
                   <tr>
                      <td>404</td>
                      <td>Booking not found.</td>
+                  </tr>
+                  <tr>
+                     <td>409</td>
+                     <td>The booking is already cancelled (message: &quot;Cannot update a canceled order&quot;).</td>
                   </tr>
                   <tr>
                      <td>500</td>
@@ -5540,6 +5619,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123e4567-e89b-12d3-a456-426614174000&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CB1027&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acme-day-trip-1027&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;departureTimeLocal&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1747727049</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;originTimezone&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Europe/Prague&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;pickupLocation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
@@ -5557,7 +5637,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
         <span class="hljs-attr">&quot;travelTimeMinutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">268</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;pricing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-        <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eur&quot;</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;perPassengerPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">83</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;passengersCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;totalPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">332</span>
@@ -5611,6 +5691,11 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                      <td>A human-readable reference for the booking.</td>
                   </tr>
                   <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>The <code>externalId</code> you sent to <a href="#book-day-trip">/book</a>, or <code>null</code> if you sent none.</td>
+                  </tr>
+                  <tr>
                      <td>departureTimeLocal</td>
                      <td>integer</td>
                      <td>The departure time as a UNIX timestamp in the local timezone of the origin.</td>
@@ -5633,7 +5718,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>pricing</td>
                      <td>object</td>
-                     <td>The pricing details for the booking. See <a href="#price">DayTripPrice</a> for details.</td>
+                     <td>The pricing details for the booking. See <a href="#daytripbookingprice">DayTripBookingPrice</a> for details.</td>
                   </tr>
                   <tr>
                      <td>vehicles</td>
@@ -5652,8 +5737,8 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                </thead>
                <tbody>
                   <tr>
-                     <td>400</td>
-                     <td>Malformed or missing <code>bookingId</code>.</td>
+                     <td>403</td>
+                     <td>The booking was made by another partner.</td>
                   </tr>
                   <tr>
                      <td>404</td>
@@ -5661,9 +5746,96 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
+            <h2 id="get-booking-details-by-external-id">Get Booking Details by External ID</h2>
+            <p>This endpoint retrieves a booking by the <code>externalId</code> you sent to <a href="#book-day-trip">/book</a>, and returns the same details as <a href="#get-booking-details">/details/{bookingId}</a>. It searches only your own day trip bookings. If several of them have the same <code>externalId</code>, the most recently created one is returned.</p>
+            <p>URL-encode the <code>externalId</code> when you put it in the path. The Trip API endpoint <a href="#trip-details">/trip/external/details</a> does not return day trip bookings.</p>
+            <blockquote>
+               <p>To get details for the booking with your <code>externalId</code>:</p>
+            </blockquote>
+            <pre class="highlight bash"><code>curl <span class="hljs-string">&quot;https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/daytrips/external/details/acme-day-trip-1027&quot;</span> \
+  -H <span class="hljs-string">&quot;x-api-key: your_api_key&quot;</span></code></pre>
+            <blockquote>
+               <p>The above call returns the same body as <a href="#get-booking-details">/details/{bookingId}</a>:</p>
+            </blockquote>
+            <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123e4567-e89b-12d3-a456-426614174000&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CB1027&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acme-day-trip-1027&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;departureTimeLocal&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1747727049</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;originTimezone&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Europe/Prague&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;pickupLocation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;lat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50.1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;lon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">14.25</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Havel airport, Terminal 2&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;note&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Taxi Parking 2&quot;</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;dayTrip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ffa696fe-4f83-4554-80e7-f217c7a55502&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Berlin to Dresden: Private day trip&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Travel from Berlin to this captivating city on the Elbe...&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;sightseeingDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Explore the Old Town, Frauenkirche, and more...&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;distanceKm&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">334</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;travelTimeMinutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">268</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;pricing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eur&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;perPassengerPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">83</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;passengersCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;totalPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">332</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;vehicles&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Sedan&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Sedan comparable to a Volkswagen Passat, up to 3 passengers with luggage.&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;modelDescription&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;VW Passat or similar&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;image&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;https://daytrip.imgix.net/site/sedan.png&quot;</span>
+        <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre>
+            <h3 id="endpoint-details-6">Endpoint Details</h3>
+            <p><code>GET /partners/v1/daytrips/external/details/{externalId}</code></p>
+            <h3 id="url-parameters-1">URL Parameters</h3>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Parameter</th>
+                     <th>Type</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td><strong>Required.</strong> The <code>externalId</code> you sent to <a href="#book-day-trip">/book</a>, URL-encoded.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <h3 id="response-body-6">Response Body</h3>
+            <p>The same as the response of <a href="#get-booking-details">/details/{bookingId}</a>. See <a href="#daytripbooking">DayTripBooking</a>.</p>
+            <h3 id="error-status-codes-6">Error Status Codes</h3>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Status Code</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>401</td>
+                     <td>API key missing or invalid.</td>
+                  </tr>
+                  <tr>
+                     <td>404</td>
+                     <td>Booking not found: none of your day trip bookings has this <code>externalId</code>. This includes an <code>externalId</code> you used only for a Trip API or hourly ride booking, and one that only another partner used.</td>
+                  </tr>
+               </tbody>
+            </table>
             <hr>
             <h2 id="update-booking">Update Booking</h2>
-            <p>This endpoint modifies an existing booking, allowing changes to pickup time, location, and passenger count. The current cutoff for updates is 24 hours before the trip departure time.</p>
+            <p>This endpoint modifies an existing booking, allowing changes to pickup time, location, and passenger count. Updates are accepted until 36 hours before departure: the current departure time, or the new one when you send <code>departureTimeLocal</code>.</p>
+            <p><code>passengers</code> replaces the whole passenger list of the booking, so send every passenger, not only the change. As in <a href="#book-day-trip">/book</a>, <code>adults</code> includes the lead passenger; the lead passenger&#39;s contact details stay as they were booked. The example below changes the booking to the lead passenger and one more adult, so it sends <code>adults: 2</code> and the response has a <code>passengersCount</code> of 2.</p>
             <blockquote>
                <p>To update the passenger count and pickup location for a booking:</p>
             </blockquote>
@@ -5688,13 +5860,14 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <pre class="highlight json"><code><span class="hljs-punctuation">{</span>
     <span class="hljs-attr">&quot;bookingId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;123e4567-e89b-12d3-a456-426614174000&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;bookingReference&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CB1027&quot;</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;externalId&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;acme-day-trip-1027&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;departureTimeLocal&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1747727049</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;originTimezone&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Europe/Prague&quot;</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;pickupLocation&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-        <span class="hljs-attr">&quot;lat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50.1</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;lon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">14.25</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;lat&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">50.101</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;lon&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">14.252</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;address&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Havel airport, Terminal 2&quot;</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;note&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Taxi Parking 2&quot;</span>
+        <span class="hljs-attr">&quot;note&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;New pickup point note&quot;</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;dayTrip&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
         <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;ffa696fe-4f83-4554-80e7-f217c7a55502&quot;</span><span class="hljs-punctuation">,</span>
@@ -5705,9 +5878,9 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
         <span class="hljs-attr">&quot;travelTimeMinutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">268</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;pricing&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
-        <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;EUR&quot;</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;currency&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;eur&quot;</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;perPassengerPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">83</span><span class="hljs-punctuation">,</span>
-        <span class="hljs-attr">&quot;passengersCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">4</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;passengersCount&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
         <span class="hljs-attr">&quot;totalPrice&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">332</span>
     <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
     <span class="hljs-attr">&quot;vehicles&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
@@ -5719,7 +5892,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
         <span class="hljs-punctuation">}</span>
     <span class="hljs-punctuation">]</span>
 <span class="hljs-punctuation">}</span></code></pre>
-            <h3 id="endpoint-details-6">Endpoint Details</h3>
+            <h3 id="endpoint-details-7">Endpoint Details</h3>
             <p><code>POST /partners/v1/daytrips/update</code></p>
             <h3 id="request-body-parameters-2">Request Body Parameters</h3>
             <p>All fields are optional except for <code>bookingId</code>. Only include the fields you wish to update.</p>
@@ -5745,7 +5918,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>passengers</td>
                      <td>object</td>
-                     <td>A new passenger configuration. See <a href="#passengerdetails">PassengerDetails</a>.</td>
+                     <td>The complete new passenger list; it replaces the booked one. <code>adults</code> includes the lead passenger. See <a href="#passengerdetails">PassengerDetails</a>.</td>
                   </tr>
                   <tr>
                      <td>pickupLocation</td>
@@ -5754,7 +5927,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
-            <h3 id="response-body-6">Response Body</h3>
+            <h3 id="response-body-7">Response Body</h3>
             <table>
                <thead>
                   <tr>
@@ -5773,6 +5946,11 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                      <td>bookingReference</td>
                      <td>string</td>
                      <td>A human-readable reference for the booking.</td>
+                  </tr>
+                  <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>The <code>externalId</code> you sent to <a href="#book-day-trip">/book</a>, or <code>null</code> if you sent none.</td>
                   </tr>
                   <tr>
                      <td>departureTimeLocal</td>
@@ -5797,7 +5975,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>pricing</td>
                      <td>object</td>
-                     <td>The updated pricing details for the booking. See <a href="#daytripprice">DayTripPrice</a> for details.</td>
+                     <td>The pricing details for the booking. See <a href="#daytripbookingprice">DayTripBookingPrice</a> for details.</td>
                   </tr>
                   <tr>
                      <td>vehicles</td>
@@ -5806,7 +5984,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
-            <h3 id="error-status-codes-6">Error Status Codes</h3>
+            <h3 id="error-status-codes-7">Error Status Codes</h3>
             <table>
                <thead>
                   <tr>
@@ -5817,15 +5995,19 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                <tbody>
                   <tr>
                      <td>400</td>
-                     <td>Malformed or incomplete request.</td>
+                     <td>Malformed or incomplete request, for example <code>adults</code> outside 1–99 or more than 99 <code>children</code>. More passengers than the booked vehicles take.</td>
+                  </tr>
+                  <tr>
+                     <td>403</td>
+                     <td>Departure too soon: the departure is less than 36 hours away. Or the booking was made by another partner.</td>
                   </tr>
                   <tr>
                      <td>404</td>
-                     <td>Booking ID does not exist.</td>
+                     <td>Booking not found.</td>
                   </tr>
                   <tr>
-                     <td>422</td>
-                     <td>Update not allowed due to business rules (e.g., too close to departure).</td>
+                     <td>409</td>
+                     <td>Cannot update a canceled order: the booking is cancelled.</td>
                   </tr>
                   <tr>
                      <td>500</td>
@@ -5855,6 +6037,11 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                      <td>A human-readable reference for the booking.</td>
                   </tr>
                   <tr>
+                     <td>externalId</td>
+                     <td>string</td>
+                     <td>The <code>externalId</code> you sent to <a href="#book-day-trip">/book</a>, or <code>null</code> if you sent none.</td>
+                  </tr>
+                  <tr>
                      <td>departureTimeLocal</td>
                      <td>integer</td>
                      <td>The departure time as a UNIX timestamp in the local timezone of the origin.</td>
@@ -5877,7 +6064,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>pricing</td>
                      <td>object</td>
-                     <td>The pricing details for the booking. See <a href="#price">Price</a>.</td>
+                     <td>The pricing details for the booking. See <a href="#daytripbookingprice">DayTripBookingPrice</a>.</td>
                   </tr>
                   <tr>
                      <td>vehicles</td>
@@ -5988,7 +6175,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>price</td>
                      <td>object</td>
-                     <td>The pricing details for the day trip. See <a href="#price">Price</a>.</td>
+                     <td>The pricing details for the day trip. See <a href="#daytripprice">DayTripPrice</a>.</td>
                   </tr>
                   <tr>
                      <td>itineraryItems</td>
@@ -6024,7 +6211,36 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   </tr>
                </tbody>
             </table>
-            <h3 id="price">Price</h3>
+            <h3 id="daytripprice">DayTripPrice</h3>
+            <p>The price of a day trip in the <a href="#day-trips-by-location">/location</a> and <a href="#search-day-trips">/search</a> responses.</p>
+            <table>
+               <thead>
+                  <tr>
+                     <th>Property</th>
+                     <th>Type</th>
+                     <th>Description</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr>
+                     <td>currency</td>
+                     <td>integer</td>
+                     <td>The currency of the price, as a number: <code>0</code> EUR, <code>1</code> USD, <code>2</code> AUD, <code>3</code> CAD, <code>4</code> GBP, <code>5</code> NZD, <code>6</code> CZK, <code>7</code> MXN.</td>
+                  </tr>
+                  <tr>
+                     <td>perPassengerPrice</td>
+                     <td>float</td>
+                     <td>The price per passenger.</td>
+                  </tr>
+                  <tr>
+                     <td>minPassengerCount</td>
+                     <td>integer</td>
+                     <td>The minimum number of passengers required for the day trip.</td>
+                  </tr>
+               </tbody>
+            </table>
+            <h3 id="daytripbookingprice">DayTripBookingPrice</h3>
+            <p>The price of a booking in the <a href="#book-day-trip">/book</a>, <a href="#update-booking">/update</a> and <a href="#get-booking-details">/details</a> responses.</p>
             <table>
                <thead>
                   <tr>
@@ -6037,7 +6253,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>currency</td>
                      <td>string</td>
-                     <td>The currency of the price.</td>
+                     <td>The currency of the price, as a lowercase <a href="https://www.iso.org/iso-4217-currency-codes.html">ISO 4217</a> code: <code>eur</code>, <code>usd</code>, <code>aud</code>, <code>cad</code>, <code>gbp</code>, <code>nzd</code>, <code>czk</code> or <code>mxn</code>.</td>
                   </tr>
                   <tr>
                      <td>perPassengerPrice</td>
@@ -6045,14 +6261,9 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                      <td>The price per passenger.</td>
                   </tr>
                   <tr>
-                     <td>minPassengerCount</td>
-                     <td>integer</td>
-                     <td>The minimum number of passengers required for the day trip.</td>
-                  </tr>
-                  <tr>
                      <td>passengersCount</td>
                      <td>integer</td>
-                     <td>The number of passengers for the booking.</td>
+                     <td>The number of passengers on the booking: the lead passenger, the other adults and the children.</td>
                   </tr>
                   <tr>
                      <td>totalPrice</td>
@@ -6074,12 +6285,12 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
                   <tr>
                      <td>adults</td>
                      <td>integer</td>
-                     <td>The number of adult passengers.</td>
+                     <td>1–99. Every adult on the trip, including the lead passenger (<code>leadPassenger</code> is one of the <code>adults</code>). A trip for the lead plus two more adults is <code>adults: 3</code>.</td>
                   </tr>
                   <tr>
                      <td>children</td>
                      <td>array</td>
-                     <td>An array of child passengers.</td>
+                     <td>An array of 0–99 child passengers.</td>
                   </tr>
                   <tr>
                      <td>children.age</td>
@@ -6197,6 +6408,7 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <h1 id="frequently-asked-questions">Frequently asked questions</h1>
             <h2 id="for-how-many-passengers-can-i-book-a-trip">For how many passengers can I book a trip?</h2>
             <p>A single vehicle takes 1-7 passengers, depending on the vehicle type. For larger groups, search with <code>includeMultipleVehicles=true</code>: the search then accepts up to 99 passengers and returns options made of several vehicles where available.</p>
+            <p>In the <a href="#book-day-trip">Day Trips API</a> you send <code>passengers.adults</code> and <code>passengers.children</code> instead. <code>adults</code> counts every adult on the trip, the lead passenger included, and is 1–99; <code>children</code> holds up to 99 children.</p>
             <h2 id="after-receiving-trip-options-how-much-time-do-i-have-to-book-one-of-them">After receiving trip options, how much time do I have to book one of them?</h2>
             <p>Each Trip API option has its own <code>expiresAt</code> timestamp, currently 12 hours after the search in production and 1 hour on the sandbox. Always read it from the option instead of assuming a fixed period. An option can also stop being bookable earlier, when its price changes due to increased demand or when the departure gets too close. In such case you will need to repeat the search.</p>
             <h2 id="can-i-cancel-a-booking-created-via-the-api">Can I cancel a booking created via the API?</h2>
@@ -6204,11 +6416,12 @@ https://mydaytrip.github.io/partner-api/trip-api-v3-agent-guide.md</code></pre>
             <h2 id="once-a-booking-is-created-can-it-be-cancelled-or-changed-by-daytrip">Once a booking is created, can it be cancelled or changed by Daytrip?</h2>
             <p>Once a booking is created by calling our API, it is confirmed and guaranteed by Daytrip to be fulfilled. Daytrip customer support can still cancel it, for example at your request or when the passenger did not show up for the pickup. Check the current status with the <a href="#trip-details">/details</a> endpoint. If you turn on <a href="#webhooks">webhooks</a>, you are also notified: a cancellation by Daytrip is sent as <code>BookingCancelled</code>, and a cancellation because the passenger did not show up as <code>TripStatusChanged</code> with status <code>NoShow</code>. A webhook that fails is not sent again, so keep checking <a href="#trip-details">/details</a> even with webhooks turned on.</p>
             <h2 id="does-the-daytrip-api-handle-payments">Does the Daytrip API handle payments?</h2>
-            <p>No, the Daytrip API does not handle payments. You are responsible for collecting online payments from the customers. You are also responsible for any currency conversion for display purposes (the API returns prices in the currency stated in the <code>currency</code> property of each response: EUR or USD based on the country of the trip, unless another currency was agreed for your account). In the Trip API the response of the book endpoint has no <code>currency</code> property: its prices are in the currency of the search response the option came from, so keep that currency with the booking. The details endpoint returns it again. Your company will be invoiced by Daytrip for the trips you book with us.</p>
+            <p>No, the Daytrip API does not handle payments. You are responsible for collecting online payments from the customers. You are also responsible for any currency conversion for display purposes (the API returns prices in the currency stated in the <code>currency</code> property of each response: EUR or USD based on the country of the trip, unless another currency was agreed for your account). In the Trip API the response of the book endpoint has no <code>currency</code> property: its prices are in the currency of the search response the option came from, so keep that currency with the booking. The details endpoint returns it again. In the Day Trips API the <code>currency</code> of a day trip&#39;s price in the <a href="#day-trips-by-location">/location</a> and <a href="#search-day-trips">/search</a> responses is a number (<code>0</code> EUR, <code>1</code> USD, see <a href="#daytripprice">DayTripPrice</a>), while the <code>pricing.currency</code> of a booking is a lowercase ISO 4217 code such as <code>eur</code> (see <a href="#daytripbookingprice">DayTripBookingPrice</a>). Your company will be invoiced by Daytrip for the trips you book with us.</p>
             <h2 id="is-the-amount-of-requests-for-the-daytrip-api-limited">Is the amount of requests for the Daytrip API limited?</h2>
             <p>You can send up to 2000 requests per minute to each endpoint. Requests over the limit are rejected with the 429 HTTP status code and a <code>Retry-After</code> header.</p>
             <h1 id="change-log">Change Log</h1>
             <ul>
+               <li><strong>2026-12-18</strong>: Day Trips API: <code>passengers.adults</code> counts the lead passenger, and is now limited to 1–99 with up to 99 <code>children</code> (<a href="#passengerdetails">PassengerDetails</a>); on <a href="#update-booking">/update</a> <code>passengers</code> replaces the whole passenger list. Documentation corrected to match the API: the catalogue price <code>currency</code> is a number and the booking <code>pricing.currency</code> a lowercase ISO 4217 code, now described as two types, <a href="#daytripprice">DayTripPrice</a> and <a href="#daytripbookingprice">DayTripBookingPrice</a>; updates close 36 hours before departure; the <a href="#cancel-booking">/cancel</a> response fields <code>canceledAt</code> and <code>currency</code>; the error status codes of /book, /update, /details and /cancel; a warning that repeating a /book call creates a second booking. Day Trips API: <a href="#book-day-trip">/book</a> accepts an optional <code>externalId</code> of at most 255 characters, the book, update and details responses return it (<code>null</code> when none was sent), and the new endpoint <a href="#get-booking-details-by-external-id">/external/details/{externalId}</a> finds your day trip booking by it. Hourly Ride API: the 409 of <a href="#hourly-ride-book">/book</a> carries no booking id; the <code>externalId</code> of /book is now limited to 255 characters and returned in the book response, and the new endpoint <a href="#hourly-ride-details-by-external-id">/external/details/{externalId}</a> finds your hourly ride booking by it. Trip API <a href="#ai-coding-agents">integration guide for AI coding agents</a>: a lookup by <code>externalId</code> answers 404, not 403, for an id none of your bookings uses.</li>
                <li><strong>2026-12-11</strong>: Added <a href="#webhooks">webhooks</a> to the Trip API: Daytrip can send your endpoint the assigned driver and vehicle, the status of a tracked trip, the driver&#39;s live position and cancellations made by Daytrip. The <a href="#trip-drivers">/drivers</a> endpoint now returns the <code>make</code> and <code>model</code> of the vehicle in <a href="#driversvehicle">DriversVehicle</a>.</li>
                <li><strong>2026-11-11</strong>: Trip API documentation corrected to match the API: shared trips are no longer offered, so they were removed from the documentation together with the <code>includeShared</code> parameter and the properties only they used; the <a href="#trip-customize">/customize</a> endpoint adds the selected stops to the stops already included in the option; a search with no available trip returns an empty <code>options</code> list; rules for removing values with <a href="#trip-update">/update</a>; <code>expiresAt</code> of options; the 429 status code. Example requests and responses of the Trip API and the Hourly Ride search were replaced with ones that return data on the sandbox. Added the <a href="#ai-coding-agents">Trip API integration guide for AI coding agents</a>.</li>
                <li><strong>2026-10-06</strong>: Added vehicle type <code>PremiumVan</code> to the Trip API and Hourly Ride API <a href="#vehicle">Vehicle</a> object. The <a href="#daytripvehicle">Day Trips API</a> returns the same vehicle as <code>premiumVan</code>.</li>
