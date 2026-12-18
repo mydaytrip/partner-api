@@ -495,7 +495,7 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 | passengers         | object  | **Required.** Passenger details. `adults` includes the lead passenger. See [PassengerDetails](#passengerdetails). |
 | leadPassenger      | object  | **Required.** Contact info for the lead passenger, who is counted in `passengers.adults`. See [LeadPassenger](#leadpassenger). |
 | pickupLocation     | object  | **Required.** Details of the pickup location. See [PickupLocation](#pickuplocation).    |
-| externalId         | string  | Your own reference for the booking, at most 255 characters. Use a value that is unique for each booking: you can find the booking by it with [/external/details/{externalId}](#get-booking-details-by-external-id). |
+| externalId         | string  | Optional. Your own reference for the booking, at most 255 characters. Use a value that is unique for each booking: you can find the booking by it with [/external/details/{externalId}](#get-booking-details-by-external-id). |
 
 ### Response Body
 
