@@ -409,7 +409,7 @@ This endpoint creates a new booking for a selected day trip product. The minimum
 `passengers.adults` counts every adult on the trip, the lead passenger included: the person in `leadPassenger` is one of the `adults`. The example below books the lead passenger, two more adults and one child, so it sends `adults: 3` and the booking has a `passengersCount` of 4.
 
 <aside class="warning">
-Each successful call to this endpoint creates a new booking, and a repeated call is not recognised as a duplicate. If a book call times out or fails without a response, do not simply send it again: a booking may already exist. Contact Daytrip support to check before you book again.
+Each successful call to this endpoint creates a new booking, and a repeated call is not recognised as a duplicate. If a book call times out or fails without a response, a booking may already exist, and sending the call again books the trip a second time.
 </aside>
 
 > To book a day trip for 3 adults (the lead passenger and two more adults) and 1 child:
@@ -751,7 +751,7 @@ All fields are optional except for `bookingId`. Only include the fields you wish
 
 | Status Code | Description                                                                                                       |
 | ----------- | ----------------------------------------------------------------------------------------------------------------- |
-| 400         | Malformed or incomplete request, for example `adults` outside 1–99 or more than 99 `children`.                    |
+| 400         | Malformed or incomplete request, for example `adults` outside 1–99 or more than 99 `children`. More passengers than the booked vehicles take. |
 | 403         | Departure too soon: the departure is less than 36 hours away. Or the booking was made by another partner.        |
 | 404         | Booking not found.                                                                                                |
 | 409         | Cannot update a canceled order: the booking is cancelled.                                                         |
