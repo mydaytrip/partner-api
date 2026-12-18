@@ -12,7 +12,7 @@ A typical flow would look like this:
 
 1. call [/search](#hourly-ride-search) endpoint to get possible options
 2. call [/book](#hourly-ride-book) endpoint to book the chosen option
-3. `optional` - call [/details](#hourly-ride-details) endpoint to get hourly ride and booking details
+3. `optional` - call [/details](#hourly-ride-details) endpoint to get hourly ride and booking details, or [/external/details](#hourly-ride-details-by-external-id) to find the booking by the `externalId` you sent to /book
 
 ### Cancelling an hourly ride
 
@@ -244,6 +244,7 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 {
     "bookingId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
     "bookingReference": "DTABC123",
+    "externalId": "partner-booking-123",
     "departureTimeUtc": "2022-12-05T18:00:00Z",
     "originTimezone": "Europe/Prague",
     "hourlyRide": {
@@ -288,7 +289,7 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 | optionId         | string                                      | Required. The ID of the hourly ride option to book from the search response.                               |
 | passengerDetails | list of [PassengerDetail](#passengerdetail) | Required. List of passenger details. Must include exactly one Lead passenger. Can include Adult and Child. |
 | customerNote     | string                                      | Optional. General notes for the driver.                                                                    |
-| externalId       | string                                      | Optional. Your internal booking reference ID for tracking purposes.                                        |
+| externalId       | string                                      | Optional. Your own reference for the booking, at most 255 characters. Use a value that is unique for each booking: you can find the booking by it with [/external/details/{externalId}](#hourly-ride-details-by-external-id). |
 
 **Note**: Pickup location and departure time are determined by the option from the search. The pickup address is automatically resolved from coordinates during booking.
 
@@ -298,6 +299,7 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 | ---------------- | --------------------------------------------- | ------------------------------------------------------------- |
 | bookingId        | string                                        | Unique booking identifier.                                    |
 | bookingReference | string                                        | Human-readable booking reference (e.g., "DTABC123").          |
+| externalId       | string                                        | The `externalId` you sent, or `null` if you sent none.        |
 | departureTimeUtc | string                                        | Departure time in UTC (ISO 8601 format).                      |
 | originTimezone   | string                                        | IANA timezone of the pickup location (e.g., "Europe/Prague"). |
 | hourlyRide       | [BookedHourlyRide](#bookedhourlyrideresponse) | Details of the booked hourly ride.                            |
@@ -306,10 +308,10 @@ curl -X POST "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1
 
 | Status code | Description                                                                                                                                                                                                                                                                       |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 400         | Invalid request - missing required fields or invalid data format.                                                                                                                                                                                                                 |
+| 400         | Invalid request - missing required fields or invalid data format, for example an `externalId` longer than 255 characters.                                                                                                                                                         |
 | 401         | API key missing or invalid.                                                                                                                                                                                                                                                       |
 | 404         | Option not found or expired.                                                                                                                                                                                                                                                      |
-| 409         | Trip option already booked: the option already has a booking, or another book request for it is in progress. The response body carries no booking id: a retry with the same `optionId` after a timeout returns this 409, not the booking the first call made. |
+| 409         | Trip option already booked: the option already has a booking, or another book request for it is in progress. The response body carries no booking id: a retry with the same `optionId` after a timeout returns this 409, not the booking the first call made. Instead of retrying, look the booking up by its `externalId` with [/external/details/{externalId}](#hourly-ride-details-by-external-id). A 404 there means no booking with that `externalId` exists yet: the first call may still be running, or it failed. |
 
 ## Hourly Ride Details
 
@@ -410,7 +412,7 @@ curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/hourly-
 | ---------------- | --------------------------------------------- | ----------------------------------------------------------------------- |
 | bookingId        | string                                        | Unique booking identifier.                                              |
 | bookingReference | string                                        | Human-readable booking reference (e.g., "DTABC123").                    |
-| externalId       | string                                        | Optional. Your internal booking reference ID (if provided during book). |
+| externalId       | string                                        | The `externalId` you sent to [/book](#hourly-ride-book), or `null` if you sent none. |
 | status           | string                                        | Booking status: "Confirmed" or "Cancelled".                             |
 | createdAt        | string                                        | When the booking was created (ISO 8601 format).                         |
 | cancelledAt      | string                                        | Optional. When the booking was cancelled (ISO 8601 format).             |
@@ -426,6 +428,50 @@ curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/hourly-
 | ----------- | --------------------------- |
 | 401         | API key missing or invalid. |
 | 404         | Booking not found.          |
+
+## Hourly Ride Details by External ID
+
+This endpoint retrieves a booking by the `externalId` you sent to [/book](#hourly-ride-book), and returns the same details as [/details](#hourly-ride-details). It searches only your own hourly ride bookings. If several of them have the same `externalId`, the most recently created one is returned.
+
+URL-encode the `externalId` when you put it in the path.
+
+> To get booking details by your `externalId`, use this call:
+
+```bash
+curl "https://papi-staging.dynamic-environment.mydaytrip.net/partners/v1/hourly-rides/external/details/partner-booking-123" \
+  -H "x-api-key: your_api_key"
+```
+
+```javascript
+
+```
+
+```python
+
+```
+
+> The above call returns the same JSON as [/details](#hourly-ride-details).
+
+### Endpoint Details
+
+`GET /partners/v1/hourly-rides/external/details/:externalId`
+
+### Path Parameters
+
+| Parameter  | Type   | Description                                                                   |
+| ---------- | ------ | ----------------------------------------------------------------------------- |
+| externalId | string | Required. The `externalId` you sent to [/book](#hourly-ride-book), URL-encoded. |
+
+### Response body
+
+The same as the response of [/details](#hourly-ride-details).
+
+### Error status codes
+
+| Status code | Description                                                                                                                                                                 |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 401         | API key missing or invalid.                                                                                                                                                 |
+| 404         | Booking not found: none of your hourly ride bookings has this `externalId`. This includes an `externalId` you used only for a Trip API or day trip booking, and one that only another partner used. |
 
 ## Hourly Ride Cancel
 
